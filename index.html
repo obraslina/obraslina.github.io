@@ -1160,7 +1160,7 @@ function parseImported(d){
 // O Apps Script lê a planilha com a conta Google de quem abriu e repassa as linhas para esta página.
 const PAI_OK = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
 const planGot = {};
-let planUrl = "", painelOuvindo = false;
+let planUrl = "", painelOuvindo = false, planErro = "";
 function planRows(payload){
   let pl = payload; if(typeof pl === "string"){ try{ pl = JSON.parse(pl); } catch(_){ pl = {}; } }
   const vals = pl && Array.isArray(pl.values) ? pl.values : [];
@@ -1182,7 +1182,8 @@ function painelEscuta(){
       planState = "ok"; planAt = Date.now(); planMerge();
     } else if(e.data.tipo === "obras-lina-erro"){
       planGot.reg = []; planilha = [];
-      planState = /permiss|access|acesso|autoriz|not found|não encontr/i.test(String(e.data.msg||"")) ? "err:sem_acesso" : "err:falha";
+      planErro = String(e.data.msg || "").replace(/^(Exception|Error|Erro):\s*/i, "").slice(0, 240);
+      planState = /caller does not have permission|PERMISSION_DENIED|Requested entity was not found|não tem permissão para acessar/i.test(planErro) ? "err:sem_acesso" : "err:falha";
       renderPainel();
     }
   });
@@ -1192,7 +1193,7 @@ function painelEscuta(){
 }
 function planMsg(c){
   if(c === "sem_acesso") return "Sua conta Google não tem acesso à planilha da equipe. Peça a quem cuida da planilha para compartilhá-la com você.";
-  return "Não foi possível ler a planilha agora. O painel tenta de novo a cada minuto.";
+  return "Não foi possível ler a planilha agora. O painel tenta de novo a cada minuto." + (planErro ? ` Detalhe técnico: ${planErro}` : "");
 }
 function renderPainel(){
   const rows = dataset(), N = rows.length, note = $("#p-note"), msgs = [];

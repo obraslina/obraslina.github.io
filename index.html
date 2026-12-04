@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obras de Lina Bo Bardi</title>
+<meta name="description" content="Levantamento colaborativo sobre o estado, os usos e a memória das obras de Lina Bo Bardi no Brasil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  ferramenta cidadã de inventário com cara de cartaz de exposição: direta, calorosa, técnica sem jargão
+   IDEA   cartaz brutalista: fotografia em preto e branco, letreiro condensado vermelho, caixa-alta larga
+   PICTURE capa fotográfica que troca de obra a cada etapa, com o letreiro LINA BO BARDI em vermelho
+   COLOUR preto do cabeçalho, branco do formulário, vermelho de Lina como acento; fotos em preto e branco que ganham cor ao toque
+   TYPE   Archivo expandida 800 nos títulos + Space Grotesk no texto; letreiro em Lemonlove rasterizado
+   LAYOUT laptop: barra, capa fotográfica e etapas; formulário em coluna com nota lateral; celular: capa menor, uma coluna e barra fixa */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#1b1918,#efebe6);--muted:light-dark(#5a5551,#b0a9a2);--line:light-dark(#dcd8d3,#34302d);--surface:light-dark(#f4f3f1,#1d1b19);--field:light-dark(#ffffff,#161413);--red:#e0251b;--red2:#b81c14;--accent:light-dark(#c81e16,#ff7b72);--accent-ink:#ffffff;--sel:light-dark(#141414,#e0251b);--barc:light-dark(#4a4541,#cfc7bd);--warn-bg:light-dark(#fdeeed,#2b1514)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Space Grotesk",system-ui,sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.015em;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit;text-underline-offset:3px}
+button,input,textarea,select{font:inherit;color:inherit}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.hd{background:#0e0e0e;color:#fff}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-top:16px;padding-bottom:6px}
+.brand{display:flex;flex-direction:column;gap:3px;margin-right:auto}
+.brand b{font:800 20px/1.1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.01em}
+.brand b i{font-style:normal;color:var(--red)}
+.brand span{font-size:14px;color:#a8a8a8}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:#dcdcdc}
+.tabs a:hover{background:rgba(255,255,255,.1)}
+.tabs a[aria-current=page]{background:var(--red);color:#fff}
+.mode{font-size:13px;color:#a8a8a8;display:flex;align-items:center;gap:8px;padding-bottom:12px}
+.mode i{width:8px;height:8px;border-radius:50%;background:#ffd166;display:inline-block;flex:none}
+.mode.on i{background:#8ef0b0}
+.hero{position:relative;height:clamp(220px,30vw,380px);overflow:hidden;background:#1b1b1b}
+.hp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.hp.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.25) 0%,rgba(14,14,14,0) 35%,rgba(14,14,14,.6) 100%);pointer-events:none}
+.herow{position:relative;z-index:1;height:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:18px}
+.wm{height:clamp(60px,10vw,140px);width:auto;display:block}
+.cap{margin:0;font-size:13px;color:#ececec;text-align:right;white-space:nowrap}
+.steps{display:grid;gap:8px;padding:14px 0 18px}
+.steps button{background:none;border:0;border-top:3px solid #3a3a3a;color:#9c9c9c;text-align:left;padding:9px 0 4px;min-height:48px;font-size:14px;font-weight:500;cursor:pointer;line-height:1.25}
+.steps button[disabled]{cursor:default}
+.steps button.done{border-top-color:var(--red);color:#e6e6e6}
+.steps button.cur{border-top-color:#fff;color:#fff}
+.steps button:focus-visible,.tabs a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.steps small{display:block;font:800 13px/1 Archivo,sans-serif;font-stretch:125%;margin-bottom:4px}
+main{padding-top:clamp(24px,4vw,44px);padding-bottom:80px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,1fr) 300px}.aside{position:sticky;top:20px;align-self:start}}
+.form{max-width:720px}
+.sh{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.sh .k{font-weight:700;color:var(--accent);font-size:15px}
+.sh h1{font-size:clamp(30px,4.4vw,44px)}
+.sh p{margin:0;color:var(--muted);max-width:62ch}
+.aside{background:var(--surface);border-radius:16px;padding:22px;border:1px solid var(--line)}
+.aside h3{font-size:19px;margin-bottom:10px}
+.aside ul{margin:0;padding-left:18px;color:var(--muted)}
+.aside li{margin-bottom:8px}
+.aside .src{font-size:13px;color:var(--muted);margin-top:14px}
+.q{padding:20px 0;border-top:1px solid var(--line)}
+.q:first-child{border-top:0;padding-top:4px}
+.lb{display:block;font-weight:650;font-size:17px;line-height:1.35;margin-bottom:4px}
+.rq{color:var(--accent);font-weight:700;margin-left:4px;white-space:nowrap}
+.ht{color:var(--muted);font-size:15px;margin:0 0 12px}
+.dfn{position:relative;color:var(--accent);text-decoration:underline dotted 2px;text-underline-offset:4px;cursor:help;border-radius:4px;outline-offset:3px}
+.dfn-tip{position:absolute;left:0;top:calc(100% + 10px);z-index:30;width:max-content;max-width:min(330px,calc(100vw - 32px));padding:12px 14px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:400;line-height:1.5;letter-spacing:0;white-space:normal;text-align:left;box-shadow:0 12px 32px rgba(0,0,0,.28);display:none;transform:translateX(var(--dx,0px));pointer-events:none}
+.dfn-tip::before{content:"";position:absolute;left:calc(16px - var(--dx,0px));top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:var(--ink)}
+.dfn:hover .dfn-tip,.dfn:focus .dfn-tip,.dfn.on .dfn-tip{display:block;animation:dfnIn .15s ease-out}
+@keyframes dfnIn{from{opacity:0;margin-top:-4px}to{opacity:1;margin-top:0}}
+@media(prefers-reduced-motion:reduce){.dfn-tip{animation:none!important}}
+.in{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);min-height:48px}
+textarea.in{min-height:120px;resize:vertical;line-height:1.5}
+.in:focus,.chip input:focus-visible+span,.sc button:focus-visible,.btn:focus-visible,.drop:focus-visible,.mic:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-color:transparent}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.list{flex-direction:column}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;left:12px;top:12px;margin:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--field);font-size:15px;line-height:1.3;cursor:pointer}
+.chips.list .chip{display:flex}
+.chips.list .chip span{border-radius:12px;width:100%;padding:11px 16px}
+.chip input:checked+span{background:var(--sel);border-color:var(--sel);color:#fff}
+.chip input:checked+span::before{content:"";width:14px;height:8px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg) translateY(-2px);flex:none}
+.chip input:disabled+span{opacity:.45;cursor:not-allowed}
+.chip.sm span{min-height:40px;padding:7px 13px;font-size:14px}
+.grp{margin-bottom:14px}
+.gl{display:block;font:800 14px Archivo,sans-serif;color:var(--accent);margin:0 0 6px}
+.mx{display:flex;flex-direction:column;gap:2px}
+.mxr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.mxl{font-size:15px;font-weight:600}
+@media(max-width:620px){.mxr{grid-template-columns:minmax(0,1fr);gap:6px}}
+.cnt{font-size:14px;color:var(--muted);margin-top:8px}
+.sc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.sc button{min-height:56px;border:1.5px solid var(--line);background:var(--field);border-radius:10px;font:800 20px Archivo,sans-serif;cursor:pointer}
+.sc button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
+.fx{--th:30px;--n:6;margin-top:4px}
+.fx-v{display:block;font:800 24px/1.2 Archivo,sans-serif;font-stretch:112%;margin:0 0 8px;min-height:30px}
+.fx:not(.on) .fx-v{font:500 16px/1.9 "Space Grotesk",sans-serif;color:var(--muted)}
+.fx input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:var(--th);margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.fx input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+.fx input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:var(--th);height:var(--th);margin-top:calc(3px - var(--th) / 2);border-radius:50%;background:var(--red);border:5px solid var(--field);box-shadow:0 1px 5px rgba(0,0,0,.35)}
+.fx input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+.fx input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--red);border:5px solid var(--field);box-shadow:0 1px 5px rgba(0,0,0,.35)}
+.fx:not(.on) input[type=range]::-webkit-slider-thumb{background:var(--muted);opacity:.55}
+.fx:not(.on) input[type=range]::-moz-range-thumb{background:var(--muted);opacity:.55}
+.fx input[type=range]:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-radius:999px}
+.fx-t{position:relative;height:44px;margin-top:2px}
+.fx-t button{position:absolute;top:0;left:calc(var(--th) / 2 + (100% - var(--th)) * var(--j) / var(--n));transform:translateX(-50%);background:none;border:0;padding:8px 3px;min-width:34px;font:500 13px/1.2 "Space Grotesk",sans-serif;color:var(--muted);white-space:nowrap;cursor:pointer}
+.fx-t button:first-child{transform:translateX(calc(-1 * var(--th) / 2))}
+.fx-t button:last-child{transform:translateX(calc(-100% + var(--th) / 2))}
+.fx-t button.on{color:var(--ink);font-weight:700}
+.fx-t button::before{content:"";position:absolute;top:-1px;left:50%;width:2px;height:6px;background:var(--line);transform:translateX(-50%)}
+.fx-t button:first-child::before{left:calc(var(--th) / 2)}
+.fx-t button:last-child::before{left:calc(100% - var(--th) / 2)}
+.scl{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);margin-top:6px}
+.mic{display:inline-flex;align-items:center;gap:8px;margin-top:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);font-size:14px;font-weight:600;cursor:pointer}
+.mic svg{width:16px;height:16px}
+.mic.live{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.partial{font-size:14px;color:var(--muted);font-style:italic;margin-top:6px}
+.err{color:var(--accent);font-size:14px;font-weight:600;margin-top:8px}
+.q.bad .in,.q.bad .drop{border-color:var(--accent)}
+.termo{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.termo h3{font-size:18px;margin-bottom:8px}
+.termo ul{margin:0;padding-left:18px}
+.termo li{margin-bottom:6px}
+.termo .who{font-size:14px;color:var(--muted);margin-top:10px}
+.note{background:var(--warn-bg);border-radius:12px;padding:12px 16px;font-size:15px}
+.ok{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);cursor:pointer}
+.ok input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--sel)}
+.navb{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+@media(max-width:600px){.navb{position:sticky;bottom:0;background:var(--bg);margin-inline:-16px;padding:12px 16px;z-index:5;box-shadow:0 -1px 0 var(--line)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);font-weight:700;font-size:16px;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.dk{background:var(--sel);border-color:var(--sel);color:#fff}
+.btn[disabled]{opacity:.5;cursor:wait}
+.saved{font-size:13px;color:var(--muted)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+.tip{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface)}
+.tip b{display:block;font-size:15px}
+.tip span{font-size:14px;color:var(--muted)}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:26px 18px;text-align:center;background:var(--field);cursor:pointer}
+.drop.over{border-color:var(--accent);background:var(--warn-bg)}
+.drop b{display:block;font-size:17px}
+.drop span{font-size:14px;color:var(--muted)}
+.files{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.fl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--field)}
+.fl.bad{border-color:var(--accent)}
+.th{width:120px;height:96px;border-radius:10px;background:var(--surface);display:flex;align-items:center;justify-content:center;overflow:hidden;font:800 15px Archivo,sans-serif;color:var(--muted)}
+.th img,.th video{width:100%;height:100%;object-fit:cover}
+.fn{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:10px}
+.fn b{overflow-wrap:anywhere;font-size:15px}
+.fn button{background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer;min-height:36px;white-space:nowrap}
+.fl label.t{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+.fl .in{min-height:44px;padding:9px 12px}
+.fl audio{width:100%;margin-top:8px}
+@media(max-width:560px){.fl{grid-template-columns:minmax(0,1fr)}.th{width:100%;height:150px}}
+.rv{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.rv h3{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:18px;padding:12px 16px;background:var(--surface)}
+.rv h3 button{font:600 14px "Space Grotesk",sans-serif;background:none;border:0;color:var(--accent);cursor:pointer;min-height:36px}
+.rv dl{margin:0;padding:6px 16px 12px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 16px}
+.rv dt{color:var(--muted);font-size:14px}
+.rv dd{margin:0;font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}
+@media(max-width:560px){.rv dl{grid-template-columns:minmax(0,1fr)}.rv dd{margin-bottom:8px}}
+.done{max-width:640px}
+.done .fim{font:800 clamp(26px,3.4vw,38px)/1.1 Archivo,sans-serif;font-stretch:118%;margin:40px 0 0;padding-top:28px;border-top:1px solid var(--line)}
+.tkt{margin:18px 0 8px;max-width:400px}
+.tkt img{display:block;width:100%;height:auto;aspect-ratio:1000/1880;filter:drop-shadow(0 12px 26px rgba(0,0,0,.22))}
+.tkt figcaption{margin-top:12px}
+.proto{display:inline-block;font:800 clamp(30px,6vw,46px)/1 Archivo,sans-serif;padding:14px 20px;border-radius:14px;background:var(--red);color:#fff;margin:14px 0}
+.done ol{padding-left:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:18px 0 26px}
+.kpi{border-radius:14px;padding:16px;background:var(--surface);border:1px solid var(--line)}
+.kpi b{display:block;font:800 clamp(28px,4vw,40px)/1 Archivo,sans-serif}
+.kpi span{font-size:14px;color:var(--muted)}
+.kpi.hot{background:var(--red);border-color:var(--red);color:#fff}
+.kpi.hot span{color:#ffe0dd}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.pb h3{font-size:19px;margin-bottom:12px}
+.br{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px;margin-bottom:8px}
+.br .t{height:14px;border-radius:4px;background:var(--surface);overflow:hidden}
+.br .t i{display:block;height:100%;background:var(--barc)}
+.br .t i.a{background:var(--red)}
+.br em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.tbl{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--warn-bg);color:var(--accent);margin-left:6px;white-space:nowrap}
+.ph{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+.ph h1{font-size:clamp(30px,4.4vw,44px)}
+.ph p{margin:6px 0 0;color:var(--muted);max-width:64ch}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--sel)}
+.fichas details{border-top:1px solid var(--line);padding:4px 0}
+.fichas summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:600}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:8px 0}
+.gal a{display:block;border-radius:8px;overflow:hidden;aspect-ratio:4/3;background:var(--surface)}
+.gal img{width:100%;height:100%;object-fit:cover}
+.doc{max-width:900px}
+.doc h1{font-size:clamp(32px,4.6vw,48px);margin-bottom:12px}
+.lede{font-size:19px;line-height:1.5;margin:0 0 26px;max-width:62ch}
+.doc h2{font-size:26px;margin:40px 0 12px}
+.doc p,.doc li{max-width:70ch}
+.bio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"f1 t" "f2 t";grid-template-rows:auto 1fr;column-gap:clamp(20px,3.4vw,36px);row-gap:22px;align-items:start;margin:4px 0 6px}
+.bio-f{margin:0}
+.bio-f.f1{grid-area:f1}.bio-f.f2{grid-area:f2}.bio-t{grid-area:t}
+.bio-fr{position:relative;aspect-ratio:4/5;background:#111;overflow:hidden}
+.bio-f.f2 .bio-fr{aspect-ratio:2/3}
+.bio-fr img.bio-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.06)}
+.bio-f.f1 .bio-fr::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.62),rgba(10,10,10,0) 42%),linear-gradient(180deg,rgba(10,10,10,.45),rgba(10,10,10,0) 26%);pointer-events:none}
+.bio-fr .bio-wm{position:absolute;z-index:1;left:7%;bottom:6%;width:86%;height:auto}
+.bio-fr .bio-d{position:absolute;z-index:1;left:7%;top:5.5%;margin:0;color:#fff;font:600 12px/1.35 "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.bio-fr .bio-d b{display:block;color:var(--red);font-size:28px;letter-spacing:0;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;text-shadow:none}
+.bio-f figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.4}
+.bio-f figcaption small{display:block;font-size:12px;margin-top:2px}
+.bio-t p{margin:0 0 14px}
+.bio-t p:first-child{font-size:18px}
+.bio-tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.bio-tags li{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--muted)}
+@media(max-width:700px){.bio{grid-template-columns:minmax(0,1fr);grid-template-areas:"f1" "t" "f2";grid-template-rows:auto}.bio-f{max-width:420px}.bio-f.f2{max-width:300px}}
+/* linha:css */
+.tlx{position:relative;width:calc(min(100vw,1240px) - 2*max(4vw,16px));margin:8px 0 0}
+.tlx-defs{position:absolute;width:0;height:0;overflow:hidden}
+.tlx-s{list-style:none;margin:0 0 34px;padding:0;position:relative;width:1120px;height:610px}
+.tx-img{position:absolute;display:block;overflow:visible;transition:transform .35s ease}
+.tx-img image{transition:filter .35s}
+.tx-img .ol{fill:none;stroke:var(--red);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.tx-lb{position:absolute;width:175px;padding-left:10px;font-size:12.5px;line-height:1.38;color:var(--muted);z-index:3}
+.tx-lb::before{content:"";position:absolute;left:0;width:1px;background:var(--red);opacity:.85}
+.tx-lb.up::before{top:6px;height:var(--d)}
+.tx-lb.dn::before{top:calc(-1 * var(--d));bottom:2px}
+.tx-y{display:block;font:700 34px/1 Archivo,sans-serif;font-stretch:68%;color:var(--red);letter-spacing:-.01em;margin-bottom:5px}
+.tx-lb strong{display:block;color:var(--ink);font-size:13px;line-height:1.3;margin-bottom:2px}
+.tx:hover .tx-img,.tx:focus-within .tx-img{z-index:2;transform:scale(1.04)}
+.tx:hover .tx-img image{filter:none}
+.tx:hover .tx-img .ol{stroke-width:3}
+.tx:hover .tx-y{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.tlx-nota{font-size:13px;color:var(--muted);margin:0 0 6px}
+@media(prefers-reduced-motion:reduce){.tx-img,.tx-img image{transition:none}}
+@media(max-width:899px){
+ .tlx{width:auto}
+ .tlx-s{width:auto;height:auto;margin:0}
+ .tx{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:14px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+ .tx-img,.tx-lb{position:static;left:auto!important;top:auto!important}
+ .tx-img{width:100%!important;height:auto!important}
+ .tx-lb{width:auto;padding-left:12px;border-left:2px solid var(--red)}
+ .tx-lb::before{display:none}
+ .tx-y{font-size:28px}
+ .tlx-nota{display:none}
+}
+/* linha:css-fim */
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--red)}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:10px 0 10px 18px;position:relative}
+.tl li::before{content:"";position:absolute;left:-8px;top:17px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
+.tl b{font:800 20px/1.2 Archivo,sans-serif;white-space:nowrap}
+.mtx td:first-child{font-weight:650}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:10px}
+.ex div{border-radius:12px;padding:12px 14px;font-size:15px}
+.ex .no{background:var(--surface);color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.ex .si{background:var(--warn-bg)}
+.fonts{font-size:14px;color:var(--muted)}
+.fonts li{margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--muted)}
+.tabs .l{display:inline}
+@media(max-width:600px){.fig{height:120px}.steps button span{display:none}.steps button.cur span{display:block}.tabs .l{display:none}.br{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3em}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}.ex{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0;text-align:left}.stack td.n{text-align:left}.stack td::before{content:attr(data-l);color:var(--muted);font-size:13px}}
+.ed{max-width:900px}
+.eds{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:14px;background:var(--bg)}
+.eds>h2,.eds summary h2{font-size:20px;margin:0 0 6px}
+.eds summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.eds summary h2{display:inline;margin:0}
+.eds label.t,.edf label.t{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+.edf{border-top:1px dashed var(--line);padding:14px 0 6px;margin-top:12px}
+.edf.off{opacity:.55}
+.edh{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tg{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.lnk{background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer;min-height:36px;margin-left:auto}
+.add{border-top:2px solid var(--line);margin-top:16px;padding-top:12px}
+.add h3{font-size:17px;margin-bottom:8px}
+.edbar{position:sticky;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.edbar .sp{flex:1}
+.edbar .btn{min-height:44px;padding:0 16px;font-size:15px}
+.pv{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--warn-bg);border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:15px}
+.tag.gf{background:var(--surface);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.hp,.card img,.mos img{transition:none}}
+.gl,.sc button,.th,.proto,.kpi b,.tl b{font-stretch:118%}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:10px}
+.card{position:relative;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;border:2px solid var(--line);cursor:pointer;background:var(--field)}
+.card input{position:absolute;opacity:0;width:1px;height:1px;left:10px;top:10px;pointer-events:none}
+.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:filter .35s}
+.card:hover img,.card input:checked~img{filter:none}
+.card span{display:block;padding:9px 12px 11px;font-size:15px;font-weight:600;line-height:1.3}
+.card small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:2px}
+.card .oimg{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;background:var(--surface);color:var(--muted);font:300 64px/1 Archivo,sans-serif;font-style:normal}
+.card.outra{border-style:dashed}
+.card.outra:hover .oimg,.card.outra:has(input:checked) .oimg{color:var(--red)}
+.card .uf{display:block;font-style:normal;font:800 11px/1.2 Archivo,sans-serif;font-stretch:118%;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.cards.obras{margin-bottom:4px}
+.cards.obras .card{transition:transform .25s ease,opacity .25s ease,box-shadow .25s ease}
+@media (hover:hover) and (pointer:fine){
+ .cards.obras:has(.card:hover) .card:not(:hover){transform:scale(.95);opacity:.72}
+ .cards.obras .card:hover{transform:scale(1.07);z-index:2;box-shadow:0 14px 30px rgba(0,0,0,.28)}
+}
+@media (prefers-reduced-motion:reduce){.cards.obras .card{transition:none}.cards.obras .card:hover,.cards.obras:has(.card:hover) .card:not(:hover){transform:none}}
+.card:has(input:checked){border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.card:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.card input:checked~span::after{content:"Selecionada";display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:999px;padding:2px 9px}
+.intro{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:18px 22px 6px;margin:4px 0 30px}
+.intro .badge{display:inline-flex;align-items:center;gap:8px;font:800 12px/1 Archivo,sans-serif;font-stretch:118%;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:999px;padding:6px 11px;margin:0 0 6px}
+.intro .avs{margin:6px 0 14px;font-size:15px;color:var(--muted)}
+.intro h2{font:800 21px/1.2 Archivo,sans-serif;font-stretch:112%;margin:0 0 6px}
+.intro h3{font:800 17px/1.2 Archivo,sans-serif;font-stretch:112%;margin:18px 0 4px}
+.intro p{margin:0 0 12px;line-height:1.6}
+.intro a{color:var(--accent);font-weight:600}
+.obsel{display:flex;align-items:center;gap:10px;margin:0;font-weight:600}
+.obsel img{width:44px;height:44px;border-radius:8px;object-fit:cover;filter:grayscale(1)}
+.poster{position:relative;height:clamp(260px,42vw,460px);overflow:hidden;background:#111;margin-bottom:28px}
+.poster .pbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.55),rgba(10,10,10,0) 45%);pointer-events:none}
+.poster .pwm{position:absolute;z-index:1;right:clamp(12px,3vw,32px);top:clamp(12px,3vw,28px);height:calc(100% - clamp(24px,6vw,56px));width:auto}
+.poster .pname{position:absolute;z-index:1;left:clamp(14px,3vw,32px);bottom:clamp(12px,2.5vw,24px);margin:0;font:800 clamp(18px,2.8vw,32px)/1 Archivo,sans-serif;font-stretch:125%;color:#fff;letter-spacing:.01em}
+.poster .pname i{font-style:normal;color:var(--red)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}
+.feat figure{margin:0}
+.feat img{display:block;width:100%;height:auto;border-radius:4px}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.4}
+.cr{display:block;font-size:11px;opacity:.8;margin-top:1px}
+.cap small{display:inline;font-size:11px;opacity:.75;margin-left:10px;padding-left:10px;border-left:1px solid rgba(255,255,255,.4)}
+.crd td a{color:inherit;text-decoration:underline;text-underline-offset:2px;word-break:break-word}
+.mos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mos figure{margin:0}
+.mos .w2{grid-column:span 2}
+.mos img{display:block;width:100%;height:220px;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:filter .4s}
+.mos figure:hover img{filter:none}
+@media(max-width:700px){.feat{grid-template-columns:minmax(0,1fr)}.mos{grid-template-columns:repeat(2,minmax(0,1fr))}.mos img{height:160px}.mos figure:last-child{grid-column:span 2}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cap{display:none}}
+.okb{display:flex;flex-direction:column;gap:4px;border:1px solid light-dark(#2f7d52,#3e9a69);background:light-dark(#eef7f1,#132219);border-radius:14px;padding:14px 16px;margin:4px 0 0}
+.okb>b{font-size:17px}
+.done .dh{font-size:20px;margin:28px 0 6px}
+.arql{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.arql li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surface)}
+.arql li b{font-weight:600;overflow-wrap:anywhere}
+.arql li span{color:var(--muted);font-size:14px;text-align:right;flex:none;max-width:55%}
+.arql li.ok span{color:light-dark(#2f7d52,#5fc28d)}
+.arql li.erro span,.arql li.faltou span{color:var(--red)}
+.navb{flex-wrap:wrap}
+.sst{flex:1 0 100%;margin:0;color:var(--red);font-size:15px;line-height:1.4}
+.sst:empty{display:none}
+.spin{display:inline-block;width:.95em;height:.95em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:8px;vertical-align:-2px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap bar">
+    <div class="brand"><b>Obras <i>Lina Bo Bardi</i></b></div>
+    <nav class="tabs" aria-label="Seções">
+      <a href="#registrar" data-v="registrar">Registrar</a>
+      <a href="#painel" data-v="painel" id="tab-painel" hidden>Painel<span class="l">&nbsp;da equipe</span></a>
+      <a href="#editar" data-v="editar" id="tab-editar" hidden>Editar<span class="l">&nbsp;formulário</span></a>
+      <a href="#sobre" data-v="sobre">Sobre<span class="l">&nbsp;o instrumento</span></a>
+    </nav>
+  </div>
+  <div class="wrap"><div class="mode" id="mode"><i></i><span>Modo demonstração: as respostas ficam salvas só neste navegador</span></div></div>
+  <div id="hdreg">
+    <div class="hero">
+      <img class="hp on" id="ph-a" alt="">
+      <img class="hp" id="ph-b" alt="">
+      <div class="wrap herow"><img class="wm" src="img/wm-lina.png" alt="Lina Bo Bardi" width="982" height="345"><p class="cap" id="cap"></p></div>
+    </div>
+    <div class="wrap"><div class="steps" id="steps" role="list" aria-label="Etapas do formulário"></div></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-registrar">
+    <div class="grid">
+      <div class="form"><div id="formbox"></div></div>
+      <aside class="aside" id="aside" aria-label="Por que perguntamos isso"></aside>
+    </div>
+  </section>
+
+  <section class="view" id="v-painel" hidden>
+    <div class="ph">
+      <div><h1>Painel da equipe técnica</h1><p>Leitura agregada dos registros para a ficha de inventário de cada obra, para priorizar vistorias e para conversar com órgãos de patrimônio e instituições gestoras.</p></div>
+      <div class="ctl">
+        <label class="sw"><input type="checkbox" id="p-ex"> Mostrar exemplos fictícios</label>
+        <a class="btn" id="p-sheet" href="#" target="_blank" rel="noopener" hidden>Abrir planilha</a>
+        <button class="btn dk" id="p-csv" type="button">Exportar CSV</button>
+      </div>
+    </div>
+    <p class="note" id="p-note" hidden></p>
+    <div class="kpis" id="p-kpis"></div>
+    <div class="pg" id="p-bars"></div>
+    <h2 style="font-size:24px;margin:34px 0 6px">Registros</h2>
+    <div class="tbl"><table class="stack" id="p-tbl"></table></div>
+    <h2 style="font-size:24px;margin:34px 0 6px">Fichas completas</h2>
+    <p class="ht">Os contatos aparecem só aqui, para a equipe. A exportação CSV não leva dados pessoais.</p>
+    <div class="fichas" id="p-fichas"></div>
+  </section>
+
+  <section class="view" id="v-editar" hidden>
+    <div class="ph"><div><h1>Editar formulário</h1><p>Mude textos, opções e campos obrigatórios, ou acrescente perguntas. Tudo fica em rascunho, visível só para a equipe, até você pedir ao Claude para publicar para todos.</p></div></div>
+    <div class="ed" id="ed-box"></div>
+    <div class="edbar"><span class="saved" id="ed-status"></span><span class="sp"></span><button class="btn dk" id="ed-save" type="button">Salvar rascunho</button><button class="btn" id="ed-prev" type="button">Pré-visualizar</button><button class="btn" id="ed-reset" type="button">Descartar alterações</button><button class="btn" id="ed-default" type="button">Restaurar padrão</button><button class="btn" id="ed-copy" type="button">Copiar pedido de publicação</button></div>
+  </section>
+
+  <section class="view doc" id="v-sobre" hidden>
+    <div class="poster">
+      <img class="pbg" src="img/h-masp.jpg" alt="O MASP na Avenida Paulista, em preto e branco">
+      <img class="pwm" src="img/wm-obras-v.png" alt="">
+    </div>
+    <h1>Um inventário feito com quem vive as obras de Lina</h1>
+    <p class="lede">Lina Bo Bardi deixou no Brasil museus, teatros, igrejas, casas e intervenções urbanas pensados para serem usados pelo povo. Várias estão protegidas, outras foram alteradas ou abandonadas. Este instrumento junta o olhar técnico ao de quem frequenta, trabalha, reza, encena ou mora perto de cada obra.</p>
+
+    <h2 id="lina">Quem foi Lina Bo Bardi</h2>
+    <div class="bio">
+      <figure class="bio-f f1" id="lina-foto">
+        <div class="bio-fr">
+          <img class="bio-ph" src="img/lina-1.jpg" alt="Lina Bo Bardi jovem, de cabelos escuros e vestido xadrez, apoiada na amurada de um navio, com o mar ao fundo" width="960" height="1200">
+          <p class="bio-d"><b>1914–1992</b>Roma · São Paulo</p>
+          <img class="bio-wm" src="img/wm-lina.png" alt="" width="982" height="345">
+        </div>
+        <figcaption>A bordo do navio Almirante Jaceguay, a caminho do Brasil, em 1946.<small>Foto: Acervo Instituto Bardi / Casa de Vidro</small></figcaption>
+      </figure>
+      <figure class="bio-f f2">
+        <div class="bio-fr"><img class="bio-ph" src="img/lina-2.jpg" alt="Retrato de Lina Bo Bardi já mais velha, segurando um pequeno objeto na palma da mão" width="588" height="872" loading="lazy"></div>
+        <figcaption>Lina Bo Bardi em retrato da maturidade.<small>Foto: Bob Wolfenson</small></figcaption>
+      </figure>
+      <div class="bio-t">
+        <p>Achillina Bo nasceu em Roma, em 5 de dezembro de 1914, e se formou em arquitetura na mesma cidade, em 1939. Em Milão, trabalhou com o arquiteto Gio Ponti e escreveu e editou revistas de arquitetura e design, como a <i>Domus</i>.</p>
+        <p>Em 1946 casou-se com o crítico de arte Pietro Maria Bardi e veio com ele para o Brasil. Pietro foi convidado a criar o Museu de Arte de São Paulo, o MASP. Em 1950 os dois fundaram a revista <i>Habitat</i>, que Lina dirigiu até 1953. Em 1951 ela se naturalizou brasileira e terminou a Casa de Vidro, no Morumbi, sua primeira obra construída.</p>
+        <p>No fim dos anos 1950 mudou-se para Salvador. Dirigiu o Museu de Arte Moderna da Bahia, restaurou o Solar do Unhão e montou ali um museu de arte popular. O contato com a Bahia e o Nordeste mudou o seu trabalho: ela passou a valorizar os objetos e as técnicas feitos pelo povo, tema da exposição <i>A mão do povo brasileiro</i>, de 1969, no MASP. Deixou a Bahia depois do golpe militar de 1964.</p>
+        <p>Em São Paulo concluiu o MASP, inaugurado em 1968, com o vão livre sobre a Avenida Paulista e os quadros expostos em cavaletes de cristal. Depois vieram o Sesc Pompeia, numa antiga fábrica de tambores, a Igreja do Espírito Santo do Cerrado, em Uberlândia, cenários e figurinos para o teatro e o novo Teatro Oficina. Na segunda metade dos anos 1980 voltou a Salvador para recuperar casarões e ladeiras do Centro Histórico.</p>
+        <p>Lina também desenhou móveis, como a cadeira Bowl, de 1951, e escreveu muito sobre arquitetura, cultura e política. Morreu na Casa de Vidro em 20 de março de 1992. A casa é hoje sede do Instituto Bardi, que guarda o acervo do casal. Em 2021, a Bienal de Arquitetura de Veneza deu a ela um Leão de Ouro especial em memória.</p>
+        <p>Para Lina, a arquitetura se completa no uso: os edifícios dela foram pensados como lugares de encontro, abertos à cidade. Por isso este levantamento pergunta não só pelo estado das paredes, mas também por quem vive esses espaços hoje.</p>
+        <ul class="bio-tags" aria-label="Áreas de atuação"><li>Arquitetura</li><li>Restauro</li><li>Design de móveis</li><li>Museus e exposições</li><li>Cenografia</li><li>Revistas</li></ul>
+      </div>
+    </div>
+
+    <h2>A obra construída, de 1951 a 1992</h2>
+    <!-- linha:inicio -->
+    <div class="tlx" id="linha"><svg class="tlx-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="fx-gray" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.1" intercept="-0.04"/><feFuncG type="linear" slope="1.1" intercept="-0.04"/><feFuncB type="linear" slope="1.1" intercept="-0.04"/></feComponentTransfer></filter><filter id="fx-red" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.32 1"/><feFuncG type="table" tableValues="0.03 0.88"/><feFuncB type="table" tableValues="0.03 0.86"/></feComponentTransfer></filter></defs></svg><ol class="tlx-s"><li class="tx" id="tx-vidro"><svg class="tx-img" viewBox="173.7 79.4 408.5 317.1" style="left:-3px;top:251px;width:196px;height:152px" aria-hidden="true" focusable="false"><clipPath id="cp-vidro"><polygon points="180.0,171.4 244.8,133.3 360.0,104.7 475.2,85.7 561.6,104.7 576.0,142.8 576.0,276.1 532.8,333.2 460.8,380.8 316.8,390.3 216.0,361.8 180.0,295.1"/></clipPath><image href="img/t-vidro.jpg" width="720" height="476" clip-path="url(#cp-vidro)" filter="url(#fx-gray)"/><polygon class="ol" points="180.0,171.4 244.8,133.3 360.0,104.7 475.2,85.7 561.6,104.7 576.0,142.8 576.0,276.1 532.8,333.2 460.8,380.8 316.8,390.3 216.0,361.8 180.0,295.1"/></svg><div class="tx-lb dn" style="left:66px;top:430px;--d:96px"><b class="tx-y">1951</b><strong>Casa de Vidro, Morumbi</strong><span>Primeira obra construída de Lina: a casa onde ela e Pietro viveram, suspensa sobre a mata.</span></div></li><li class="tx" id="tx-masp"><svg class="tx-img" viewBox="29.7 12.2 660.5 400.6" style="left:137px;top:203px;width:316px;height:192px" aria-hidden="true" focusable="false"><clipPath id="cp-masp"><polygon points="36.0,83.2 108.0,83.2 108.0,106.3 187.2,106.3 187.2,18.5 259.2,18.5 266.4,64.7 504.0,138.6 684.0,212.5 684.0,314.2 655.2,323.4 655.2,397.3 432.0,406.6 36.0,406.6"/></clipPath><image href="img/t-masp.jpg" width="720" height="462" clip-path="url(#cp-masp)" filter="url(#fx-gray)"/><polygon class="ol" points="36.0,83.2 108.0,83.2 108.0,106.3 187.2,106.3 187.2,18.5 259.2,18.5 266.4,64.7 504.0,138.6 684.0,212.5 684.0,314.2 655.2,323.4 655.2,397.3 432.0,406.6 36.0,406.6"/></svg><div class="tx-lb up" style="left:190px;top:8px;--d:221px"><b class="tx-y">1957–1968</b><strong>MASP, Avenida Paulista</strong><span>O museu fica suspenso por quatro pilares e deixa livre, para a cidade, um vão de 74 metros.</span></div></li><li class="tx" id="tx-cirell"><svg class="tx-img" viewBox="135.4 106.6 535.7 449.3" style="left:402px;top:255px;width:186px;height:156px" aria-hidden="true" focusable="false"><clipPath id="cp-cirell"><polygon points="144.0,360.0 172.8,316.8 158.4,216.0 201.6,144.0 302.4,115.2 403.2,129.6 475.2,172.8 504.0,244.8 489.6,316.8 590.4,338.4 662.4,374.4 662.4,518.4 432.0,547.2 144.0,518.4"/></clipPath><image href="img/t-cirell.jpg" width="720" height="720" clip-path="url(#cp-cirell)" filter="url(#fx-gray)"/><polygon class="ol" points="144.0,360.0 172.8,316.8 158.4,216.0 201.6,144.0 302.4,115.2 403.2,129.6 475.2,172.8 504.0,244.8 489.6,316.8 590.4,338.4 662.4,374.4 662.4,518.4 432.0,547.2 144.0,518.4"/></svg><div class="tx-lb dn" style="left:459px;top:458px;--d:110px"><b class="tx-y">1958</b><strong>Casa Valéria Cirell, Morumbi</strong><span>Paredes revestidas de pedras e plantas, misturadas à vegetação do terreno.</span></div></li><li class="tx" id="tx-solar"><svg class="tx-img" viewBox="136.1 -3.1 462.2 395.0" style="left:542px;top:249px;width:176px;height:150px" aria-hidden="true" focusable="false"><clipPath id="cp-solar"><polygon points="158.4,28.8 259.2,4.8 460.8,4.8 576.0,38.4 590.4,345.6 475.2,384.0 259.2,384.0 144.0,345.6"/></clipPath><image href="img/t-solar.jpg" width="720" height="480" clip-path="url(#cp-solar)" filter="url(#fx-red)"/><polygon class="ol" points="158.4,28.8 259.2,4.8 460.8,4.8 576.0,38.4 590.4,345.6 475.2,384.0 259.2,384.0 144.0,345.6"/></svg><div class="tx-lb up" style="left:596px;top:30px;--d:250px"><b class="tx-y">1959–1963</b><strong>Solar do Unhão, Salvador</strong><span>Lina restaura o conjunto colonial para o Museu de Arte Moderna e o Museu de Arte Popular da Bahia.</span></div></li><li class="tx" id="tx-igreja"><svg class="tx-img" viewBox="20.2 43.7 564.5 421.9" style="left:677px;top:267px;width:196px;height:146px" aria-hidden="true" focusable="false"><clipPath id="cp-igreja"><polygon points="28.8,199.9 50.4,57.1 115.2,52.4 115.2,133.3 259.2,123.8 403.2,138.0 460.8,171.4 576.0,190.4 576.0,457.0 28.8,457.0"/></clipPath><image href="img/t-igreja.jpg" width="720" height="476" clip-path="url(#cp-igreja)" filter="url(#fx-gray)"/><polygon class="ol" points="28.8,199.9 50.4,57.1 115.2,52.4 115.2,133.3 259.2,123.8 403.2,138.0 460.8,171.4 576.0,190.4 576.0,457.0 28.8,457.0"/></svg><div class="tx-lb dn" style="left:737px;top:440px;--d:86px"><b class="tx-y">1976–1982</b><strong>Igreja do Espírito Santo do Cerrado, Uberlândia</strong><span>Construída com a participação da comunidade do bairro Jaraguá.</span></div></li><li class="tx" id="tx-sesc"><svg class="tx-img" viewBox="195.9 -7.5 462.4 466.9" style="left:792px;top:213px;width:186px;height:188px;z-index:2" aria-hidden="true" focusable="false"><clipPath id="cp-sesc"><polygon points="203.4,54.2 284.8,54.2 291.5,162.7 467.8,226.0 474.6,27.1 515.3,27.1 515.3,0.0 576.3,0.0 583.1,27.1 644.1,54.2 650.9,452.0 203.4,452.0"/></clipPath><image href="img/t-sesc.jpg" width="678" height="452" clip-path="url(#cp-sesc)" filter="url(#fx-gray)"/><polygon class="ol" points="203.4,54.2 284.8,54.2 291.5,162.7 467.8,226.0 474.6,27.1 515.3,27.1 515.3,0.0 576.3,0.0 583.1,27.1 644.1,54.2 650.9,452.0 203.4,452.0"/></svg><div class="tx-lb up" style="left:831px;top:8px;--d:230px"><b class="tx-y">1977–1986</b><strong>Sesc Pompeia, São Paulo</strong><span>Uma antiga fábrica de tambores vira centro de lazer. As torres se ligam por passarelas de concreto.</span></div></li><li class="tx" id="tx-capela"><svg class="tx-img" viewBox="25.0 17.8 662.8 329.2" style="left:942px;top:327px;width:181px;height:90px" aria-hidden="true" focusable="false"><clipPath id="cp-capela"><polygon points="100.8,62.4 288.0,28.8 561.6,96.0 561.6,192.0 676.8,259.2 648.0,278.4 640.8,336.0 64.8,336.0 36.0,268.8 108.0,201.6"/></clipPath><image href="img/t-capela.jpg" width="720" height="480" clip-path="url(#cp-capela)" filter="url(#fx-gray)"/><polygon class="ol" points="100.8,62.4 288.0,28.8 561.6,96.0 561.6,192.0 676.8,259.2 648.0,278.4 640.8,336.0 64.8,336.0 36.0,268.8 108.0,201.6"/></svg><div class="tx-lb dn" style="left:945px;top:464px;--d:84px;width:160px"><b class="tx-y">1978</b><strong>Capela Santa Maria dos Anjos</strong><span>Em Vargem Grande Paulista, com Marcelo Ferraz e André Vainer.</span></div></li></ol><ol class="tlx-s" start="8"><li class="tx" id="tx-oficina"><svg class="tx-img" viewBox="222.1 3.4 1171.9 1049.5" style="left:-3px;top:227px;width:196px;height:176px" aria-hidden="true" focusable="false"><clipPath id="cp-oficina"><polygon points="256.0,64.0 640.0,21.3 1056.0,32.0 1376.0,96.0 1344.0,960.3 992.0,1035.0 544.0,1013.6 240.0,939.0"/></clipPath><image href="img/h-oficina.jpg" width="1600" height="1067" clip-path="url(#cp-oficina)" filter="url(#fx-red)"/><polygon class="ol" points="256.0,64.0 640.0,21.3 1056.0,32.0 1376.0,96.0 1344.0,960.3 992.0,1035.0 544.0,1013.6 240.0,939.0"/></svg><div class="tx-lb dn" style="left:66px;top:430px;--d:98px"><b class="tx-y">Anos 1980</b><strong>Teatro Oficina, Bixiga</strong><span>Um teatro em forma de rua, com andaimes e uma passarela central. Com Edson Elito.</span></div></li><li class="tx" id="tx-gregorio"><svg class="tx-img" viewBox="193.7 1.7 526.9 438.1" style="left:157px;top:228px;width:201px;height:167px" aria-hidden="true" focusable="false"><clipPath id="cp-gregorio"><polygon points="201.6,19.2 345.6,9.6 374.4,115.2 460.8,144.0 489.6,192.0 561.6,144.0 568.8,105.6 604.8,57.6 640.8,105.6 698.4,144.0 712.8,201.6 712.8,432.0 201.6,432.0"/></clipPath><image href="img/t-gregorio.jpg" width="720" height="480" clip-path="url(#cp-gregorio)" filter="url(#fx-gray)"/><polygon class="ol" points="201.6,19.2 345.6,9.6 374.4,115.2 460.8,144.0 489.6,192.0 561.6,144.0 568.8,105.6 604.8,57.6 640.8,105.6 698.4,144.0 712.8,201.6 712.8,432.0 201.6,432.0"/></svg><div class="tx-lb up" style="left:209px;top:8px;--d:255px"><b class="tx-y">Anos 1980</b><strong>Teatro Gregório de Mattos, Salvador</strong><span>Parte do projeto da Barroquinha, no Centro Histórico.</span></div></li><li class="tx" id="tx-benin"><svg class="tx-img" viewBox="165.9 70.0 474.6 360.1" style="left:327px;top:253px;width:206px;height:156px" aria-hidden="true" focusable="false"><clipPath id="cp-benin"><polygon points="172.8,163.5 252.0,158.7 252.0,96.2 417.6,77.0 619.2,149.1 633.6,423.3 172.8,423.3"/></clipPath><image href="img/t-benin.jpg" width="720" height="481" clip-path="url(#cp-benin)" filter="url(#fx-gray)"/><polygon class="ol" points="172.8,163.5 252.0,158.7 252.0,96.2 417.6,77.0 619.2,149.1 633.6,423.3 172.8,423.3"/></svg><div class="tx-lb dn" style="left:400px;top:456px;--d:110px"><b class="tx-y">1987</b><strong>Casa do Benin, Pelourinho</strong><span>Casarão dedicado aos laços entre a Bahia e o Benin, com João Filgueiras Lima, o Lelé.</span></div></li><li class="tx" id="tx-ladeira"><svg class="tx-img" viewBox="135.6 6.0 578.4 474.7" style="left:502px;top:230px;width:206px;height:169px" aria-hidden="true" focusable="false"><clipPath id="cp-ladeira"><polygon points="144.0,86.8 230.4,86.8 244.8,154.2 288.0,144.6 331.2,106.0 374.4,67.5 417.6,38.6 446.4,14.5 705.6,14.5 705.6,472.4 144.0,472.4"/></clipPath><image href="img/t-ladeira.jpg" width="720" height="482" clip-path="url(#cp-ladeira)" filter="url(#fx-gray)"/><polygon class="ol" points="144.0,86.8 230.4,86.8 244.8,154.2 288.0,144.6 331.2,106.0 374.4,67.5 417.6,38.6 446.4,14.5 705.6,14.5 705.6,472.4 144.0,472.4"/></svg><div class="tx-lb up" style="left:565px;top:30px;--d:244px"><b class="tx-y">1987–1989</b><strong>Ladeira da Misericórdia e Restaurante Coaty</strong><span>Casarões em ruína recebem painéis pré-fabricados de argamassa armada, também com Lelé.</span></div></li><li class="tx" id="tx-olodum"><svg class="tx-img" viewBox="134.9 0.9 594.2 499.1" style="left:677px;top:242px;width:196px;height:165px" aria-hidden="true" focusable="false"><clipPath id="cp-olodum"><polygon points="144.0,50.1 288.0,20.0 720.0,10.0 712.8,460.9 475.2,491.0 158.4,470.9"/></clipPath><image href="img/t-olodum.jpg" width="720" height="501" clip-path="url(#cp-olodum)" filter="url(#fx-red)"/><polygon class="ol" points="144.0,50.1 288.0,20.0 720.0,10.0 712.8,460.9 475.2,491.0 158.4,470.9"/></svg><div class="tx-lb dn" style="left:737px;top:434px;--d:93px"><b class="tx-y">1988</b><strong>Casa do Olodum, Pelourinho</strong><span>Sede do bloco afro, com Marcelo Ferraz e Marcelo Suzuki, do Brasil Arquitetura.</span></div></li><li class="tx" id="tx-palacio"><svg class="tx-img" viewBox="51.8 13.4 529.9 433.9" style="left:847px;top:175px;width:276px;height:226px" aria-hidden="true" focusable="false"><clipPath id="cp-palacio"><polygon points="57.6,441.6 64.8,240.0 93.6,211.2 100.8,163.2 216.0,163.2 237.6,192.0 266.4,124.8 288.0,48.0 309.6,19.2 331.2,48.0 345.6,124.8 374.4,172.8 482.4,172.8 532.8,211.2 561.6,230.4 576.0,249.6 576.0,441.6"/></clipPath><image href="img/t-palacio.jpg" width="720" height="480" clip-path="url(#cp-palacio)" filter="url(#fx-gray)"/><polygon class="ol" points="57.6,441.6 64.8,240.0 93.6,211.2 100.8,163.2 216.0,163.2 237.6,192.0 266.4,124.8 288.0,48.0 309.6,19.2 331.2,48.0 345.6,124.8 374.4,172.8 482.4,172.8 532.8,211.2 561.6,230.4 576.0,249.6 576.0,441.6"/></svg><div class="tx-lb up" style="left:904px;top:8px;--d:236px"><b class="tx-y">1990–1992</b><strong>Palácio das Indústrias, São Paulo</strong><span>Projeto de restauro para a nova sede da prefeitura. Lina morre em 20 de março de 1992, na Casa de Vidro.</span></div></li></ol></div>
+    <!-- linha:fim -->
+
+    <div class="mos" role="group" aria-label="As obras em imagens">
+      <figure class="w2"><img src="img/g-pinacoteca.jpg" alt="Pinacoteca do MASP com quadros sobre cavaletes de cristal" loading="lazy"><figcaption>MASP: a pinacoteca com os cavaletes de cristal<small class="cr">Foto: Eduardo Ortega</small></figcaption></figure>
+      <figure><img src="img/g-sesc-vermelho.jpg" alt="Painel vermelho com janelas ovais sobre o concreto do Sesc Pompeia" loading="lazy"><figcaption>Sesc Pompeia: o vermelho sobre o concreto<small class="cr">Foto: Pedro Kok</small></figcaption></figure>
+      <figure><img src="img/t-oficina.jpg" alt="Interior do Teatro Oficina com andaimes e passarela central" loading="lazy"><figcaption>Teatro Oficina: a passarela central e os andaimes<small class="cr">Foto: Folhapress</small></figcaption></figure>
+      <figure><img src="img/g-sesc-passarelas.jpg" alt="Passarelas de concreto entre as torres do Sesc Pompeia" loading="lazy"><figcaption>Sesc Pompeia: passarelas entre as torres<small class="cr">Foto: Paulisson Miura (CC BY 2.0)</small></figcaption></figure>
+      <figure><img src="img/t-solar.jpg" alt="Entrada do Solar do Unhão entre muros de azulejos" loading="lazy"><figcaption>Solar do Unhão, sede do MAM-BA<small class="cr">Foto: Guia Melhores Destinos</small></figcaption></figure>
+      <figure class="w2"><img src="img/t-vidro.jpg" alt="Casa de Vidro iluminada no meio da mata" loading="lazy"><figcaption>Casa de Vidro, no Morumbi, cercada pela mata<small class="cr">Foto: Nelson Kon</small></figcaption></figure>
+      <figure><img src="img/t-igreja.jpg" alt="Telhados de telha e volumes circulares de tijolo da igreja, com a torre" loading="lazy"><figcaption>Igreja do Espírito Santo do Cerrado, Uberlândia<small class="cr">Foto: Nelson Kon</small></figcaption></figure>
+      <figure><img src="img/t-capela.jpg" alt="Volume de taipa avermelhado sobre varanda de telhas e troncos" loading="lazy"><figcaption>Capela Santa Maria dos Anjos, Vargem Grande Paulista<small class="cr">Foto: Nelson Kon</small></figcaption></figure>
+      <figure><img src="img/t-ladeira.jpg" alt="Casas brancas e muros ondulados em escada na Ladeira da Misericórdia, com operários" loading="lazy"><figcaption>Ladeira da Misericórdia, Salvador, durante a obra<small class="cr">Foto: Acervo Instituto Bardi</small></figcaption></figure>
+      <figure><img src="img/t-benin.jpg" alt="Sobrado branco da Casa do Benin numa esquina do Pelourinho" loading="lazy"><figcaption>Casa do Benin, no Pelourinho<small class="cr">Foto: Visite Museus/Ibram</small></figcaption></figure>
+      <figure class="w2"><img src="img/g-cavaletes-vazios.jpg" alt="Cavaletes de concreto sem quadros na pinacoteca do MASP" loading="lazy"><figcaption>MASP: os blocos de concreto dos cavaletes na pinacoteca<small class="cr">Foto: Casa Vogue</small></figcaption></figure>
+      <figure><img src="img/t-chame.jpg" alt="Casa de paredes curvas coberta de vegetação, em foto antiga" loading="lazy"><figcaption>Casa do Chame-Chame, Salvador<small class="cr">Foto: Mila Machado</small></figcaption></figure>
+    </div>
+
+    <h2>Sobre as obras</h2>
+    <div class="tbl"><table class="mtx stack">
+      <thead><tr><th>Obra</th><th>Proteção</th><th>Situação recente</th></tr></thead>
+      <tbody>
+        <tr><td>MASP, São Paulo</td><td>IPHAN, CONDEPHAAT e CONPRESP</td><td>Os cavaletes de vidro foram retirados no fim de 1996 e voltaram em 2015. Em 2024 o museu concluiu um segundo edifício e deu ao original o nome de Lina Bo Bardi.</td></tr>
+        <tr><td>Sesc Pompeia, São Paulo</td><td>Municipal e IPHAN (2015)</td><td>Em uso intenso como centro de cultura e lazer.</td></tr>
+        <tr><td>Casa de Vidro, São Paulo</td><td>CONDEPHAAT (1987) e IPHAN</td><td>Sede do Instituto Bardi, com plano de gestão e conservação publicado em 2019.</td></tr>
+        <tr><td>Casa Valéria Cirell, São Paulo</td><td>CONPRESP</td><td>Residência; entrou num conjunto de 32 edifícios modernos protegidos.</td></tr>
+        <tr><td>Teatro Oficina, São Paulo</td><td>IPHAN, CONDEPHAAT e CONPRESP</td><td>Em 2024, arcos emparedados e escada retirada pelo antigo dono do terreno vizinho. A Prefeitura comprou a área e, em julho de 2026, criou por decreto o Parque Municipal do Rio Bixiga, com conclusão prevista para 2028.</td></tr>
+        <tr><td>Igreja do Espírito Santo do Cerrado, Uberlândia</td><td>IEPHA-MG (1997)</td><td>A ficha do IEPHA registra o centro comunitário vedado com paliçada.</td></tr>
+        <tr><td>Restaurante Coaty, Salvador</td><td>No Centro Histórico</td><td>Abandonado e ocupado de forma intermitente desde meados dos anos 1990; a instituição Pivô foi anunciada como gestora da reativação.</td></tr>
+        <tr><td>Ladeira da Misericórdia, Salvador</td><td>No Centro Histórico</td><td>Entrou na lista World Monuments Watch de 2016.</td></tr>
+        <tr><td>Casa do Benin, Salvador</td><td>No Centro Histórico</td><td>Intervenção de 2014 trocou elementos do projeto, como as palmeiras externas, substituídas por vasos.</td></tr>
+        <tr><td>Solar do Unhão, Salvador</td><td>IPHAN</td><td>A reforma de 2014 buscou resgatar parte do projeto de Lina.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="ht" style="margin-top:10px">Para as demais obras faltam informações recentes, e é aí que o levantamento ajuda.</p>
+
+    <h2>Sobre o formulário</h2>
+    <div class="feat">
+    <figure><img src="img/g-igreja-croqui.jpg" alt="Croqui aquarelado de Lina com a capela, a casa das freiras, o barracão e o campo de futebol" loading="lazy"><figcaption>Croqui de Lina para a Igreja do Espírito Santo do Cerrado, em Uberlândia: capela, casa das freiras, barracão aberto e campo de futebol.<small class="cr">Desenho de Lina Bo Bardi, reproduzido por Arquitectura Viva</small></figcaption></figure>
+    <div>
+    <p><b>Recorte:</b> obras de arquitetura construídas por Lina no Brasil, incluindo restauros e intervenções urbanas, além de obras demolidas ou muito alteradas. Mobiliário e expografia entram como elementos de cada obra, não como itens separados.</p>
+    <p><b>Respondente primário:</b> quem vive cada obra no dia a dia: frequentadores, funcionários, vizinhos, fiéis, artistas e grupos que usam os espaços. <b>Secundário:</b> pesquisadores, arquitetos e técnicos de patrimônio. A pergunta sobre a última visita mostra se a informação de conservação é atual.</p>
+    </div>
+    </div>
+
+    <h2>Arquitetura da informação</h2>
+    <div class="tbl"><table class="mtx stack">
+      <thead><tr><th>Seção</th><th>Fechadas, para tabular</th><th>Abertas, para a narrativa</th><th>Uso na gestão</th></tr></thead>
+      <tbody>
+        <tr><td>1. A Obra (qual sua relação com a obra)</td><td>Obra, uso atual, vínculo, tempo de relação, data da última visita</td><td>Nome popular, ponto específico da obra</td><td>Identificação e confiabilidade de cada registro</td></tr>
+        <tr><td>2. Usos e memória</td><td>Frequência de uso, elementos marcantes, se sabia da autoria, como a história circula</td><td>Usos cotidianos, eventos, lembranças, mudanças percebidas</td><td>Significância e valores atribuídos pela comunidade</td></tr>
+        <tr><td>3. Conservação e necessidades</td><td>Acesso, estado geral de 1 a 5, estado por elemento, problemas, riscos, proteção conhecida, até 3 demandas</td><td>Caso de risco, recado aos gestores</td><td>Diagnóstico de conservação e prioridade de vistoria</td></tr>
+        <tr><td>4. Acervo</td><td>Tipo, ano, autoria, consentimento de quem aparece</td><td>Legenda</td><td>Repositório datado e creditado</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Ética pública e LGPD</h2>
+    <ul>
+      <li><b>Consentimento por camadas:</b> um aceite para os dados no inventário e outro, separado, para imagem e voz em plataformas públicas (Lei 13.709/2018).</li>
+      <li><b>Minimização:</b> não pedimos religião, cor ou raça, saúde, orientação sexual nem opinião política. Isso importa numa obra religiosa como a igreja de Uberlândia.</li>
+      <li><b>Casas habitadas:</b> o termo pede para não fotografar moradores nem o interior de residências sem autorização.</li>
+      <li><b>Menores de 18 anos</b> precisam da concordância de um responsável.</li>
+      <li><b>Contatos</b> ficam só com a equipe gestora e não saem na exportação.</li>
+    </ul>
+
+    <h2>Para onde vão os dados</h2>
+    <p>As respostas fazem parte do fichamento de inventário dos bens. Cada registro entra na ficha de inventário da obra, ao lado da documentação técnica, e ajuda a registrar o estado de conservação, os usos e a memória de cada lugar.</p>
+
+    <h2>Fontes</h2>
+    <ul class="fonts">
+      <li><a href="https://revistapesquisa.fapesp.br/a-vida-e-construcao/">Revista Pesquisa FAPESP: "A vida é construção", sobre as biografias de Lina (2021)</a></li>
+      <li><a href="https://www.britannica.com/biography/Lina-Bo-Bardi">Encyclopaedia Britannica: Lina Bo Bardi</a></li>
+      <li><a href="https://www.labiennale.org/en/news/lina-bo-bardi-special-golden-lion-lifetime-achievement-memoriam">La Biennale di Venezia: Leão de Ouro especial em memória (2021)</a></li>
+      <li><a href="https://www.mg.gov.br/iepha/bem/bem-tombado/igreja-do-espirito-santo-do-cerrado-uberlandia">IEPHA-MG: Igreja do Espírito Santo do Cerrado</a></li>
+      <li><a href="https://portal.sescsp.org.br/online/artigo/compartilhar/10334_CASA+DE+VIDRO">Sesc SP: Casa de Vidro e tombamento de 1987</a></li>
+      <li><a href="https://www.getty.edu/foundation/pdfs/kim/instituto_bardi_casa_de_vidro_cmp_portuguese.pdf">Casa de Vidro: plano de gestão e conservação (Getty, Keeping It Modern)</a></li>
+      <li><a href="https://masp.org.br/emexpansao">MASP em expansão</a></li>
+      <li><a href="https://www.mpf.mp.br/o-mpf/unidades/pr-sp/noticias/mpf-recomenda-medidas-para-preservacao-do-teatro-oficina-durante-obras-do-metro-em-sao-paulo">MPF: tombamentos do Teatro Oficina</a></li>
+      <li><a href="https://www.dgabc.com.br/Noticia/4338559/parque-do-bixiga-tem-mais-um-avanco-entenda-os-proximos-passos">Parque do Bixiga: compra do terreno e próximos passos (jul. 2026)</a></li>
+      <li><a href="https://www.correiobraziliense.com.br/brasil/2024/02/6798428-grupo-silvio-santos-fecha-arcos-e-retira-escada-do-teatro-oficina-em-sp.html">Correio Braziliense: arcos do Teatro Oficina emparedados (2024)</a></li>
+      <li><a href="https://www.wallpaper.com/architecture/pivo-bahia-gallery-lina-bo-bardi-salvador-de-bahia">Wallpaper: Pivô e o Restaurante Coaty (2025)</a></li>
+      <li><a href="https://www.wmf.org/node/16260">World Monuments Fund: Ladeira da Misericórdia</a></li>
+      <li><a href="https://www.revistas.usp.br/posfau/article/download/115469/127892/250973">Carranza, "Capela Santa Maria dos Anjos: uma obra alternativa", Pós FAUUSP</a></li>
+      <li><a href="https://www.redalyc.org/journal/273/27362795020/27362795020.pdf">Cerávolo, "Lina Bo Bardi e a experiência da restauração no Brasil", Anais do Museu Paulista</a></li>
+      <li><a href="https://www.ba.gov.br/ipac/noticias/secultba-visita-obras-do-mam">IPAC: obras no MAM-BA (2014)</a></li>
+      <li><a href="https://prefeitura.sp.gov.br/cidade/upload/re2918tombamento32edifcacoesmodernaspdf_1559229002.pdf">CONPRESP: tombamento de 32 edificações modernas</a></li>
+    </ul>
+  
+    <h2 id="creditos">Créditos das imagens</h2>
+    <p>Quando a fonte não traz o nome de quem fotografou, indicamos o veículo. As imagens pertencem aos autores e acervos citados e aparecem aqui só para fins acadêmicos; as do Wikimedia Commons seguem as licenças indicadas.</p>
+    <div class="tbl"><table class="mtx stack crd">
+      <thead><tr><th>Imagem</th><th>Autoria</th><th>Fonte</th></tr></thead>
+      <tbody>
+        <tr><td>Lina Bo Bardi a bordo do Almirante Jaceguay, 1946 (aba Sobre)</td><td>Acervo Instituto Bardi / Casa de Vidro</td><td><a href="https://institutobardi.org.br/os-fundadores/lina-bo-bardi/" target="_blank" rel="noopener">Instituto Bardi</a></td></tr>
+        <tr><td>Retrato de Lina Bo Bardi (aba Sobre)</td><td>Bob Wolfenson</td><td><a href="https://www.nucleodocomomosp.com.br/post/pr%C3%AAmio-le%C3%A3o-de-ouro-lina-bo-bardi" target="_blank" rel="noopener">Núcleo Docomomo SP</a></td></tr>
+        <tr><td>MASP, fachada (topo e cartaz desta página)</td><td>Wilfredor, domínio público (CC0)</td><td><a href="https://commons.wikimedia.org/wiki/File:MASP_Brazil.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></td></tr>
+        <tr><td>MASP, pinacoteca com os cavaletes</td><td>Eduardo Ortega</td><td><a href="https://metroarquitetos.com.br/projeto/cavaletes-de-cristal-sao-paulo-2015-3/" target="_blank" rel="noopener">Metro Arquitetos</a></td></tr>
+        <tr><td>MASP, cavaletes sem quadros</td><td>Casa Vogue (autor não informado)</td><td>Casa Vogue, dez. 2015</td></tr>
+        <tr><td>MASP, pinacoteca (tela de envio concluído)</td><td>Agência O Globo (autor não informado)</td><td>O Globo, 2015 e 2025</td></tr>
+        <tr><td>Teatro Oficina</td><td>Folhapress (autor não informado)</td><td>Folha de S.Paulo, jul. 2023</td></tr>
+        <tr><td>Solar do Unhão</td><td>Guia Melhores Destinos</td><td><a href="https://guia.melhoresdestinos.com.br/solar-do-unhao-salvador-16-125-l.html" target="_blank" rel="noopener">Guia Melhores Destinos</a></td></tr>
+        <tr><td>Sesc Pompeia, bloco esportivo (topo)</td><td>victortsu</td><td><a href="https://blog.archtrends.com/lina-bo-bardi-historia-e-obras/" target="_blank" rel="noopener">Blog Archtrends Portobello</a></td></tr>
+        <tr><td>Sesc Pompeia, torres e passarelas (cartão)</td><td>Pedro Kok</td><td><a href="https://www.archdaily.com/pt/01-153205/classicos-da-arquitetura-sesc-pompeia-slash-lina-bo-bardi" target="_blank" rel="noopener">ArchDaily</a></td></tr>
+        <tr><td>Sesc Pompeia, o vermelho sobre o concreto</td><td>Pedro Kok</td><td><a href="https://www.archdaily.com/pt/1005363/o-vermelho-de-lina" target="_blank" rel="noopener">ArchDaily</a></td></tr>
+        <tr><td>Sesc Pompeia, passarelas (mosaico)</td><td>Paulisson Miura, licença CC BY 2.0</td><td><a href="https://commons.wikimedia.org/wiki/File:Lina_Bo_Bardi,_SESC_Pomp%C3%A9ia._(8736296851).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></td></tr>
+        <tr><td>Casa de Vidro</td><td>Nelson Kon</td><td><a href="https://www.nelsonkon.com.br/casa-de-vidro/" target="_blank" rel="noopener">Site do fotógrafo</a></td></tr>
+        <tr><td>Casa Valéria Cirell</td><td>Pedro Vannucchi</td><td><a href="https://www.archdaily.com/pt/800798/classicos-da-arquitetura-casa-valeria-cirell-lina-bo-bardi" target="_blank" rel="noopener">ArchDaily</a></td></tr>
+        <tr><td>Palácio das Indústrias</td><td>Alexandre Carvalho/A2img</td><td>Legenda original da foto (2017)</td></tr>
+        <tr><td>Capela Santa Maria dos Anjos</td><td>Nelson Kon</td><td><a href="https://www.nelsonkon.com.br/capela-santa-maria-dos-anjos/" target="_blank" rel="noopener">Site do fotógrafo</a></td></tr>
+        <tr><td>Igreja do Espírito Santo do Cerrado</td><td>Nelson Kon</td><td><a href="https://www.nelsonkon.com.br/igreja-espirito-santo-do-cerrado/" target="_blank" rel="noopener">Site do fotógrafo</a></td></tr>
+        <tr><td>Croqui da igreja</td><td>Desenho de Lina Bo Bardi</td><td><a href="https://arquitecturaviva.com/works/iglesia-espirito-santo-do-cerrado-10" target="_blank" rel="noopener">Arquitectura Viva</a></td></tr>
+        <tr><td>Teatro Gregório de Mattos</td><td>Divulgação</td><td><a href="https://aloalobahia.com/notas/com-apoio-do-itau-teatro-gregorio-de-mattos-e-inaugurado" target="_blank" rel="noopener">Alô Alô Bahia, jun. 2015</a></td></tr>
+        <tr><td>Casa do Benin</td><td>Autor não informado</td><td><a href="https://visite.museus.gov.br/instituicoes/casa-do-benin/" target="_blank" rel="noopener">Visite Museus (Ibram)</a></td></tr>
+        <tr><td>Ladeira da Misericórdia</td><td>Acervo Instituto Bardi / Casa de Vidro</td><td><a href="https://brasilarquitetura.com/project/ladeira-da-misericordia-lina" target="_blank" rel="noopener">Brasil Arquitetura</a></td></tr>
+        <tr><td>Casa do Olodum</td><td>Acervo Instituto Bardi / Casa de Vidro</td><td><a href="https://brasilarquitetura.com/project/casa-do-olodum-lina" target="_blank" rel="noopener">Brasil Arquitetura</a></td></tr>
+        <tr><td>Casa do Chame-Chame</td><td>Mila Machado</td><td><a href="https://www.archdaily.com/pt/01-135915/classicos-da-arquitetura-casa-do-chame-chame-slash-lina-bo-bardi" target="_blank" rel="noopener">ArchDaily</a></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</main>
+
+<footer><div class="wrap">Protótipo acadêmico de instrumento público de levantamento colaborativo · Obras de Lina Bo Bardi no Brasil<br>Fotografias de terceiros usadas para fins acadêmicos, com autoria indicada nas legendas e na lista de créditos da aba Sobre.</div></footer>
+
+<script type="application/json" id="form-default">{"versao":1,"publicado":"padrão","equipe":"Equipe técnica do levantamento Obras de Lina Bo Bardi, pós-graduação em Conservação e Gestão do Patrimônio Cultural","contato":"obrasdelina@gmail.com","apresentacao":{"aviso":"Esta é uma versão de teste e ainda não está finalizada: perguntas, textos e visual podem mudar.","texto":"Este formulário faz parte de um trabalho da pós-graduação em Conservação e Gestão do Patrimônio Cultural. O objetivo é reunir informações sobre o estado de conservação das obras de Lina Bo Bardi no Brasil, junto com os usos e as memórias de quem conhece esses lugares.\n\nQualquer pessoa pode responder: quem visita, mora perto, trabalha ou estuda uma das obras.","lina":"Lina Bo Bardi (1914–1992) nasceu em Roma e veio para o Brasil em 1946, onde se naturalizou e viveu até o fim da vida. Arquiteta, designer, editora e curadora, projetou o MASP, a Casa de Vidro e o Sesc Pompeia, em São Paulo, e trabalhou na Bahia, no Solar do Unhão e em casarões do Centro Histórico de Salvador. A arquitetura dela abre espaço para a vida coletiva e valoriza a cultura popular brasileira."},"google":{"uploadUrl":"https://script.google.com/macros/s/AKfycbyFxBcRbcKFVoXbSqw9_Ym8WwctlPpXD7j_gdDrMvS8_gPZH8wse8wqtKyDtUkvmxnVYg/exec"},"steps":[{"id":"termo","short":"Seus dados","k":"Antes de começar","title":"","intro":"O formulário leva uns 15 minutos, você pode parar e voltar depois, o rascunho fica salvo no aparelho. Seus dados pessoais servem para entrarmos em contato e para dar o crédito às imagens, ambos só são enviados na última etapa.","why":[],"fields":[{"id":"_termo","type":"termo"},{"id":"consent_dados","type":"check","req":true,"lock":true,"rl":"Aceite do uso dos dados","label":"Li e concordo que minhas respostas sejam usadas no levantamento das obras de Lina Bo Bardi."},{"id":"consent_imagem","type":"one","list":true,"req":true,"lock":true,"label":"Sobre fotos, vídeos e áudios que você enviar","opts":["Autorizo o uso em inventários oficiais e plataformas públicas de divulgação, com crédito","Autorizo só para uso interno da equipe, sem divulgação pública","Não vou enviar arquivos agora"]},{"id":"credito","type":"one","req":true,"lock":true,"label":"Quando o registro for divulgado, como você quer aparecer?","opts":["Meu nome","Nome do grupo ou instituição","Sem identificação"]},{"id":"seu_nome","type":"text","req":true,"lock":true,"label":"Seu nome ou como prefere ser chamado(a)","hint":"Pode ser nome social ou apelido"},{"id":"idade","type":"faixa","req":true,"lock":true,"label":"Qual é a sua idade?","opts":["Menos de 18 anos","18 a 24 anos","25 a 34 anos","35 a 49 anos","50 a 59 anos","60 a 79 anos","80 anos ou mais"],"ticks":["até 17","18–24","25–34","35–49","50–59","60–79","80+"],"fixed":true},{"id":"responsavel_ok","type":"check","req":true,"lock":true,"rl":"Concordância do responsável","show":{"f":"idade","op":"eq","v":"Menos de 18 anos"},"label":"Um responsável leu este combinado comigo e concorda com a minha participação."},{"id":"responsavel_nome","type":"text","req":true,"lock":true,"show":{"f":"idade","op":"eq","v":"Menos de 18 anos"},"label":"Nome do responsável"},{"id":"_contato","type":"two","lock":true,"label":"Como podemos falar com você?","hint":"Preencha pelo menos um","parts":[{"id":"email","type":"email","label":"E-mail","ph":"exemplo@email.com"},{"id":"whatsapp","type":"tel","label":"Telefone","ph":"(11) 9 0000-0000"}]}]},{"id":"s1","short":"A obra","k":"","title":"Qual obra e qual a sua ligação com ela","intro":"Escolha uma obra por registro. Para falar de outra, faça um novo registro no final.","why":["Um registro por obra deixa a ficha de inventário limpa.","O nome que o bairro usa também é parte da obra.","A data da sua última visita mostra se a informação sobre conservação é atual."],"fields":[{"id":"obra","type":"pick","req":true,"lock":true,"label":"Sobre qual obra você vai falar?","groups":[{"g":"São Paulo (SP)","o":["Casa de Vidro, Morumbi (1951)","Casa Valéria Cirell, Morumbi (1958)","MASP, Avenida Paulista (1957–1968)","Sesc Pompeia (1977–1986)","Teatro Oficina, Bixiga (anos 1980)","Palácio das Indústrias (restauro, 1990–1992)","Capela Santa Maria dos Anjos, Vargem Grande Paulista (1978)"]},{"g":"Salvador (BA)","o":["Solar do Unhão e MAM-BA (restauro, 1959–1963)","Teatro Gregório de Mattos, Barroquinha (anos 1980)","Casa do Benin, Pelourinho (1987)","Ladeira da Misericórdia e Restaurante Coaty (1987–1989)","Casa do Olodum, Pelourinho (1988)","Casa do Chame-Chame"]},{"g":"Uberlândia (MG)","o":["Igreja do Espírito Santo do Cerrado, Jaraguá (1976–1982)"]},{"g":"Outra","o":["Outra obra, inclusive demolida ou muito alterada"]}]},{"id":"obra_outra","type":"text","req":true,"lock":true,"show":{"f":"obra","op":"starts","v":"Outra"},"label":"Qual obra?","hint":"Nome, endereço ou referência, e se ainda existe"},{"id":"obra_cidade","type":"text","req":true,"lock":true,"show":{"f":"obra","op":"starts","v":"Outra"},"label":"Cidade e estado"},{"id":"nome_local","type":"text","label":"Como as pessoas chamam essa obra no dia a dia?","hint":"Ex.: o Sesc, o vão do MASP, a igreja do bairro"},{"id":"uso_atual","type":"many","req":true,"label":"Qual o uso dessa obra hoje?","hint":"Marque tudo que você sabe","opts":["Museu ou centro cultural","Teatro ou espetáculos","Igreja ou espaço religioso","Moradia","Esporte e lazer","Sede de instituição","Restaurante ou comércio","Fechada ou sem uso","Em obras","Não sei"]},{"id":"vinculo","type":"one","list":true,"req":true,"label":"Qual é a sua ligação com essa obra?","opts":["Frequento ou visito","Moro ou trabalho no entorno","Trabalho na obra (equipe, educativo, manutenção, gestão)","Faço parte de grupo que usa o espaço (companhia, fiéis, coletivo)","Moro na obra ou sou proprietário(a)","Pesquiso ou estudo a obra","Sou arquiteto(a) ou técnico(a) de patrimônio"]},{"id":"indicacao","type":"text","show":{"f":"vinculo","op":"in","v":["Pesquiso ou estudo a obra","Sou arquiteto(a) ou técnico(a) de patrimônio"]},"label":"Quem do dia a dia da obra poderia responder também?","hint":"Indique uma pessoa, grupo ou setor, só com autorização"},{"id":"tempo","type":"one","req":true,"label":"Há quanto tempo você conhece essa obra de perto?","opts":["Primeira vez","Menos de 1 ano","1 a 5 anos","6 a 10 anos","11 a 20 anos","Mais de 20 anos"]},{"id":"ultima_visita","type":"one","req":true,"label":"Quando você esteve lá pela última vez?","opts":["Neste mês","Nos últimos 6 meses","Há mais de 1 ano","Nunca fui, conheço por estudo"]},{"id":"ponto","type":"text","label":"Quer comentar um ponto específico da obra?","hint":"Ex.: a rampa, o vão livre, a escada, a torre, o jardim, a fachada da rua"}]},{"id":"s2","short":"Usos e memória","k":"","title":"Como a obra é vivida e lembrada","intro":"Conte do seu jeito. Lembranças e costumes também são parte do patrimônio.","why":["Lina projetava para o uso das pessoas: saber como a obra é usada hoje é saber se ela continua viva.","Perguntar se você sabia da autoria mede quanto a obra é reconhecida.","Se preferir falar, use o botão de microfone onde ele aparecer."],"fields":[{"id":"usos","type":"area","req":true,"label":"Como as pessoas usam essa obra hoje? O que acontece ali num dia comum?"},{"id":"frequencia_uso","type":"one","req":true,"label":"Com que frequência o lugar tem gente?","opts":["Todo dia","Toda semana","Só em eventos ou datas especiais","Quase nunca","Não sei"]},{"id":"eventos","type":"area","small":true,"label":"Tem festas, celebrações, feiras, apresentações ou encontros que se repetem?","hint":"Conte o que é e quando acontece"},{"id":"elementos","type":"many","req":true,"label":"O que mais marca a sua experiência nessa obra?","opts":["Vão livre e espaços abertos","Concreto aparente","Rampas, passarelas e escadas","Aberturas irregulares nas paredes","A cor vermelha","Mobiliário desenhado por Lina","Expografia (cavaletes, vitrines)","Acervo","Exposições","Árvores, jardins e água","Materiais populares e artesanais","Relação com a rua e o bairro","Outro"]},{"id":"diferente","type":"area","label":"O que torna esse lugar diferente para você?"},{"id":"memoria","type":"area","req":true,"label":"Conte uma lembrança sua ou da sua comunidade ligada a essa obra."},{"id":"mudancas","type":"area","label":"Você notou mudanças no prédio ou no uso ao longo do tempo?","hint":"Ex.: algo retirado, fechado, pintado, trocado ou acrescentado"},{"id":"sabia_lina","type":"one","req":true,"label":"Antes de hoje, você sabia que essa obra é de Lina Bo Bardi?","opts":["Sim","Já tinha ouvido falar","Não"]},{"id":"transmissao","type":"many","req":true,"label":"Como as pessoas ficam sabendo da história do lugar?","opts":["Visitas guiadas ou educativo","Placas e informação no local","Pelos mais velhos e vizinhos","Escola ou universidade","Redes sociais e vídeos","Livros e exposições","Ninguém conta, não há informação"]}]},{"id":"s3","short":"Conservação","k":"","title":"Estado de conservação","intro":"Responda pelo que você viu. Se não souber, tudo bem marcar Não sei.","why":["O estado por elemento ajuda a priorizar vistorias técnicas.","Perguntar sobre proteção legal mostra se as pessoas conhecem os instrumentos que já existem.","Escolher só 3 demandas ajuda a priorizar."],"fields":[{"id":"acesso","type":"one","list":true,"req":true,"label":"Hoje dá para entrar na obra?","opts":["Aberta ao público","Aberta com agendamento ou ingresso","Só para quem usa (moradores, fiéis, equipe)","Fechada","Não sei"]},{"id":"estado_geral","type":"scale","req":true,"label":"Como você avalia o estado de conservação geral?","lo":"Muito ruim","hi":"Muito bom"},{"id":"estado_partes","type":"matrix","label":"E cada parte da obra?","hint":"Marque só o que você viu","rows":["Fachadas","Estrutura","Esquadrias (janelas e portas)","Cobertura e telhado","Forro","Paredes internas","Pisos, rampas e escadas","Mobiliário","Objetos originais","Jardins e entorno","Luz, água e banheiros"],"cols":["Bom","Regular","Ruim","Não sei"]},{"id":"problemas","type":"many","req":true,"excl":"Nenhum que eu tenha visto","label":"Que problemas você viu?","opts":["Infiltração ou goteira","Rachaduras ou concreto danificado","Ferrugem ou peças soltas","Pichação ou vandalismo","Sujeira ou falta de limpeza","Mato, lixo ou entulho","Peças originais retiradas ou trocadas","Acréscimos que descaracterizam","Falta de acessibilidade","Nenhum que eu tenha visto"]},{"id":"riscos","type":"many","req":true,"excl":"Nenhum risco agora","label":"O que ameaça a obra hoje?","hint":"Marque tudo que se aplica","opts":["Falta de manutenção","Obras ou reformas sem critério","Construções e pressão imobiliária no entorno","Mudança de uso ou de gestor","Abandono","Falta de verba","Conflito de propriedade ou de gestão","Uso excessivo ou turismo sem controle","Desconhecimento do valor da obra","Chuvas fortes, calor e umidade","Outro","Nenhum risco agora"]},{"id":"riscos_outro","type":"text","req":true,"show":{"f":"riscos","op":"has","v":"Outro"},"label":"Qual outro risco?"},{"id":"risco_principal","type":"one","list":true,"req":true,"show":{"f":"riscos","op":"many","v":"Nenhum risco agora"},"optsFrom":"riscos","optsExcl":"Nenhum risco agora","label":"Desses, qual é o mais grave?"},{"id":"risco_caso","type":"area","label":"Quer contar uma situação que mostra esse problema?"},{"id":"protecao","type":"many","req":true,"excl":"Não sei","label":"Você sabe se a obra é tombada?","opts":["Sim, pelo IPHAN (federal)","Sim, pelo órgão estadual","Sim, pelo órgão municipal","Acho que não é tombada","Não sei"],"gloss":{"t":"tombada","d":"Uma obra tombada é protegida por lei pelo seu valor histórico, artístico ou cultural. Ela não pode ser demolida e só pode ser reformada com autorização do órgão de patrimônio: o IPHAN (federal), o órgão estadual ou o municipal."}},{"id":"demandas","type":"many","req":true,"max":3,"label":"Do que a obra mais precisa?","hint":"Escolha até 3","opts":["Restauro feito por especialistas","Manutenção regular","Reabrir ou ampliar o acesso público","Acessibilidade","Educativo e visitas guiadas","Placas e informação sobre a obra e Lina","Tombamento ou outra proteção","Plano de conservação","Participação da comunidade na gestão","Recuperar elementos originais","Documentação e acervo"]},{"id":"recado","type":"area","label":"Se pudesse falar com quem cuida dessa obra, o que diria?"},{"id":"participar","type":"one","label":"Topa participar de uma visita técnica ou roda de conversa sobre essa obra?","opts":["Sim","Talvez","Não"]}]},{"id":"acervo","short":"Acervo","k":"","title":"Fotos, vídeos, áudios, desenhos e documentos","intro":"Opcional, mas valioso. Cada arquivo precisa dizer quem fez e em que ano, mesmo que aproximado.","why":["Sem autoria e data, uma imagem não entra num inventário oficial.","Fotos de problemas também ajudam: uma rachadura, uma goteira, um elemento que sumiu.","Em casas habitadas, não fotografe moradores nem o interior sem autorização."],"fields":[{"id":"_files","type":"files"}]},{"id":"revisao","short":"Enviar","k":"","title":"Confira e envie","intro":"Tudo certo? Depois do envio você recebe um número de protocolo.","why":["Você pode voltar a qualquer etapa pelo botão Editar.","Guarde o protocolo: com ele a equipe localiza seu registro para corrigir ou excluir."],"fields":[{"id":"_review","type":"review"}]}]}</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const YEAR = new Date().getFullYear();
+const MAX_ARQ = 10, MAX_MB = 20;
+const MODE = document.documentElement.dataset.modo === "equipe" ? "equipe" : "publico";
+
+/* ---------- configuração do formulário ---------- */
+const DEFAULT_FORM = JSON.parse($("#form-default").textContent);
+let PUBLISHED = clone(DEFAULT_FORM), F, STEPS, ALLF, PREVIEW = false;
+function applyForm(cfg){ F = cfg; STEPS = F.steps; ALLF = STEPS.flatMap(s => s.fields.flatMap(f => f.parts ? f.parts : [f])).filter(f => !f.id.startsWith("_")); }
+applyForm(clone(PUBLISHED));
+const fieldById = id => ALLF.find(x => x.id === id);
+const optList = id => { const f = fieldById(id); if(!f) return []; return f.groups ? f.groups.flatMap(g => g.o) : (f.opts || []); };
+const elemRows = () => (fieldById("estado_partes") || {}).rows || [];
+const obraGroups = () => (fieldById("obra") || {}).groups || DEFAULT_FORM.steps[1].fields[0].groups;
+function visible(f, a){
+  if(f.hide) return false;
+  const c = f.show; if(!c) return true;
+  const x = a[c.f];
+  if(c.op==="eq") return x === c.v;
+  if(c.op==="starts") return typeof x === "string" && x.startsWith(c.v);
+  if(c.op==="in") return Array.isArray(c.v) && c.v.includes(x);
+  if(c.op==="has") return Array.isArray(x) && x.includes(c.v);
+  if(c.op==="many") return Array.isArray(x) && x.filter(y => y !== c.v).length > 1;
+  return true;
+}
+function optsOf(f){ if(f.optsFrom){ return (S.a[f.optsFrom] || []).filter(y => y !== f.optsExcl); } return f.opts || []; }
+function riscosReais(a){ return (a.riscos || []).filter(r => r !== "Nenhum risco agora"); }
+function googleReady(cfg = F){ const g = cfg.google || {}, e = g.entries || {}; return /^[\w-]{10,}$/.test(g.formId || "") && ["protocolo","obra","registro"].every(k => /^\d+$/.test(e[k] || "")); }
+
+const OBRA_IMG = {
+ "Casa de Vidro, Morumbi (1951)":"img/t-vidro.jpg",
+ "Casa Valéria Cirell, Morumbi (1958)":"img/t-cirell.jpg",
+ "MASP, Avenida Paulista (1957–1968)":"img/t-masp.jpg",
+ "Sesc Pompeia (1977–1986)":"img/t-sesc.jpg",
+ "Teatro Oficina, Bixiga (anos 1980)":"img/t-oficina.jpg",
+ "Palácio das Indústrias (restauro, 1990–1992)":"img/t-palacio.jpg",
+ "Capela Santa Maria dos Anjos, Vargem Grande Paulista (1978)":"img/t-capela.jpg",
+ "Solar do Unhão e MAM-BA (restauro, 1959–1963)":"img/t-solar.jpg",
+ "Teatro Gregório de Mattos, Barroquinha (anos 1980)":"img/t-gregorio.jpg",
+ "Casa do Benin, Pelourinho (1987)":"img/t-benin.jpg",
+ "Ladeira da Misericórdia e Restaurante Coaty (1987–1989)":"img/t-ladeira.jpg",
+ "Casa do Olodum, Pelourinho (1988)":"img/t-olodum.jpg",
+ "Casa do Chame-Chame":"img/t-chame.jpg",
+ "Igreja do Espírito Santo do Cerrado, Jaraguá (1976–1982)":"img/t-igreja.jpg"};
+const splitObra = o => { const m = /^(.*?)\s*\((.*)\)$/.exec(o); return m ? [m[1], m[2]] : [o, ""]; };
+const UF_NOME = {AC:"Acre",AL:"Alagoas",AP:"Amapá",AM:"Amazonas",BA:"Bahia",CE:"Ceará",DF:"Distrito Federal",ES:"Espírito Santo",GO:"Goiás",MA:"Maranhão",MT:"Mato Grosso",MS:"Mato Grosso do Sul",MG:"Minas Gerais",PA:"Pará",PB:"Paraíba",PR:"Paraná",PE:"Pernambuco",PI:"Piauí",RJ:"Rio de Janeiro",RN:"Rio Grande do Norte",RS:"Rio Grande do Sul",RO:"Rondônia",RR:"Roraima",SC:"Santa Catarina",SP:"São Paulo",SE:"Sergipe",TO:"Tocantins"};
+const ufNome = g => { const m = /\(([A-Z]{2})\)\s*$/.exec(g||""); return m && UF_NOME[m[1]] ? UF_NOME[m[1]] : (g||""); };
+const OBRA_CURTA = o => (o || "").replace(/\s*\(.*\)$/, "").split(",")[0];
+
+const S = { step:0, maxStep:0, a:{}, files:[], sent:null };
+const BLOBS = new Map();
+const CAP = { db:null, user:null, assets:null, dict:null, dl:null, uid:null, admin:false };
+let shared = [], imported = [], sharedState = "off", syncInfo = null;
+let planilha = [], planState = "", planAt = 0, planStarted = false;
+
+/* ---------- capa por etapa ---------- */
+const HERO = [
+ {src:"img/h-pinacoteca.jpg", pos:"50% 55%", cap:"Pinacoteca do MASP, com os cavaletes de cristal"},
+ {src:"img/h-masp.jpg", pos:"50% 42%", cap:"MASP, Avenida Paulista, São Paulo"},
+ {src:"img/h-oficina.jpg", pos:"50% 55%", cap:"Teatro Oficina, São Paulo"},
+ {src:"img/h-solar.jpg", pos:"50% 48%", cap:"Solar do Unhão, Salvador"},
+ {src:"img/h-sesc.jpg", pos:"50% 55%", cap:"Sesc Pompeia, São Paulo"},
+ {src:"img/h-igreja.jpg", pos:"50% 55%", cap:"Igreja do Espírito Santo do Cerrado, Uberlândia"}
+];
+const CREDIT = {"img/lina-1.jpg": "Acervo Instituto Bardi / Casa de Vidro", "img/lina-2.jpg": "Bob Wolfenson", "img/h-pinacoteca.jpg": "Eduardo Ortega", "img/g-pinacoteca.jpg": "Eduardo Ortega", "img/h-masp.jpg": "Wilfredor (CC0)", "img/t-masp.jpg": "Wilfredor (CC0)", "img/h-oficina.jpg": "Folhapress", "img/t-oficina.jpg": "Folhapress", "img/h-solar.jpg": "Guia Melhores Destinos", "img/t-solar.jpg": "Guia Melhores Destinos", "img/h-sesc.jpg": "victortsu", "img/t-sesc.jpg": "Pedro Kok", "img/g-sesc-vermelho.jpg": "Pedro Kok", "img/g-sesc-passarelas.jpg": "Paulisson Miura (CC BY 2.0)", "img/h-igreja.jpg": "Nelson Kon", "img/t-igreja.jpg": "Nelson Kon", "img/h-retorno.jpg": "Agência O Globo", "img/g-cavaletes-vazios.jpg": "Casa Vogue", "img/t-vidro.jpg": "Nelson Kon", "img/t-capela.jpg": "Nelson Kon", "img/t-cirell.jpg": "Pedro Vannucchi", "img/t-palacio.jpg": "Alexandre Carvalho/A2img", "img/t-gregorio.jpg": "Divulgação", "img/t-benin.jpg": "Visite Museus/Ibram", "img/t-ladeira.jpg": "Acervo Instituto Bardi", "img/t-olodum.jpg": "Acervo Instituto Bardi", "img/t-chame.jpg": "Mila Machado"};
+const crOf = src => CREDIT[src] ? "Foto: "+CREDIT[src] : "";
+const DONE_HERO = {src:"img/h-retorno.jpg", pos:"50% 50%", cap:"Pinacoteca do MASP"};
+const phA = $("#ph-a"), phB = $("#ph-b");
+let phOn = phA, curHero = "";
+function setHero(h){
+  if(curHero === h.src) return; curHero = h.src;
+  const next = phOn === phA ? phB : phA;
+  const swap = () => { if(curHero !== h.src) return; next.classList.add("on"); if(phOn !== next) phOn.classList.remove("on"); phOn = next; };
+  next.style.objectPosition = h.pos;
+  if(next.getAttribute("src") === h.src && next.complete) swap(); else { next.onload = swap; next.src = h.src; }
+  $("#cap").innerHTML = esc(h.cap) + (crOf(h.src) ? `<small>${esc(crOf(h.src))}</small>` : "");
+}
+function paintProgress(){
+  setHero(S.sent ? DONE_HERO : HERO[Math.min(S.step, HERO.length-1)]);
+  const st = $("#steps"), n = STEPS.length;
+  st.style.gridTemplateColumns = `repeat(${n}, minmax(0,1fr))`;
+  st.innerHTML = STEPS.map((s,i) => `<button type="button" role="listitem" data-go="${i}" class="${i===S.step&&!S.sent?"cur":""} ${i<S.step||S.sent?"done":""}" ${i>S.maxStep||S.sent?"disabled":""} ${i===S.step?'aria-current="step"':""}><small>${i+1}</small><span>${esc(s.short)}</span></button>`).join("");
+}
+
+/* ---------- formulário ---------- */
+const MIC = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`;
+function ctrl(f){
+  const v = S.a[f.id];
+  if(f.type==="text"||f.type==="tel"||f.type==="email") return `<input class="in" id="f-${f.id}" name="${f.id}" type="${f.type}" value="${esc(v||"")}" ${f.ph?`placeholder="${esc(f.ph)}"`:""} autocomplete="off">`;
+  if(f.type==="area") return `<div><textarea class="in" id="f-${f.id}" name="${f.id}" rows="${f.small?3:5}">${esc(v||"")}</textarea><button type="button" class="mic" data-mic="${f.id}" hidden>${MIC}<span>Falar em vez de digitar</span></button><div class="partial" id="pt-${f.id}" hidden></div></div>`;
+  if(f.type==="pick"){
+    const all = f.groups.flatMap((g,gi) => g.o.map((op,k) => ({op, g:g.g, id:`${gi}-${k}`})));
+    const radio = x => `<input type="radio" name="${f.id}" id="f-${f.id}-${x.id}" value="${esc(x.op)}" ${v===x.op?"checked":""}>`;
+    return `<div class="cards obras" role="radiogroup" aria-labelledby="l-${f.id}">${all.map(x => {
+      if(x.op.startsWith("Outra")) return `<label class="card outra">${radio(x)}<i class="oimg" aria-hidden="true">+</i><span>Outra obra<small>Inclusive demolida ou muito alterada</small></span></label>`;
+      const [nm, yr] = splitObra(x.op), img = OBRA_IMG[x.op];
+      return `<label class="card">${radio(x)}${img ? `<img src="${img}" alt="" title="${esc(crOf(img))}" loading="lazy">` : `<i class="oimg" aria-hidden="true"></i>`}<span><em class="uf">${esc(ufNome(x.g))}</em>${esc(nm)}<small>${esc(yr)}</small></span></label>`;
+    }).join("")}</div>`;
+  }
+  if(f.type==="one"||f.type==="many"){
+    const multi = f.type==="many", cur = multi ? (v||[]) : v, o = optsOf(f);
+    const full = multi && f.max && cur.length >= f.max;
+    return `<div class="chips ${f.list?"list":""}" role="${multi?"group":"radiogroup"}" aria-labelledby="l-${f.id}">${o.map((op,i)=>{const on = multi ? cur.includes(op) : cur===op; return `<label class="chip"><input type="${multi?"checkbox":"radio"}" name="${f.id}" id="f-${f.id}-${i}" value="${esc(op)}" ${on?"checked":""} ${full&&!on?"disabled":""}><span>${esc(op)}</span></label>`;}).join("")}</div>${f.max?`<div class="cnt" id="c-${f.id}">${cur.length} de ${f.max} escolhidas</div>`:""}`;
+  }
+  if(f.type==="matrix"){ const m = v||{}; return `<div class="mx">${f.rows.map((r,ri)=>`<div class="mxr"><span class="mxl" id="mx-${f.id}-${ri}">${esc(r)}</span><div class="chips" role="radiogroup" aria-labelledby="mx-${f.id}-${ri}">${f.cols.map(c=>`<label class="chip sm"><input type="radio" name="${f.id}__${ri}" data-mx="${f.id}" data-row="${esc(r)}" value="${esc(c)}" ${m[r]===c?"checked":""}><span>${esc(c)}</span></label>`).join("")}</div></div>`).join("")}</div>`; }
+  if(f.type==="faixa"){
+    const i = f.opts.indexOf(v), on = i >= 0, n = f.opts.length - 1, ticks = (f.ticks && f.ticks.length === f.opts.length) ? f.ticks : f.opts;
+    return `<div class="fx${on?" on":""}" id="fx-${f.id}" style="--n:${n}"><output class="fx-v" id="fxv-${f.id}" for="f-${f.id}" aria-hidden="true">${on ? esc(f.opts[i]) : "Escolha a sua faixa de idade"}</output>
+    <input type="range" id="f-${f.id}" data-fx="${f.id}" min="0" max="${n}" step="1" value="${on ? i : Math.round(n/2)}" aria-labelledby="l-${f.id}" aria-valuetext="${on ? esc(f.opts[i]) : "Sem resposta"}">
+    <div class="fx-t" aria-hidden="true">${ticks.map((t, j) => `<button type="button" tabindex="-1" data-fxt="${f.id}" data-n="${j}" style="--j:${j}" class="${on && i===j ? "on" : ""}">${esc(t)}</button>`).join("")}</div></div>`;
+  }
+  if(f.type==="scale") return `<div class="sc" role="group" aria-labelledby="l-${f.id}">${[1,2,3,4,5].map(n=>`<button type="button" id="f-${f.id}-${n}" data-sc="${f.id}" data-n="${n}" aria-pressed="${v===n}" aria-label="${n} de 5">${n}</button>`).join("")}</div><div class="scl"><span>${esc(f.lo)}</span><span>${esc(f.hi)}</span></div>`;
+  if(f.type==="check") return `<label class="ok" for="f-${f.id}"><input type="checkbox" id="f-${f.id}" name="${f.id}" ${v?"checked":""}><span>${esc(f.label)}${f.req?'<span class="rq">*</span>':""}</span></label>`;
+  if(f.type==="two") return `<div class="two">${f.parts.map(p=>`<div><label for="f-${p.id}" style="font-size:14px;font-weight:600;display:block;margin-bottom:4px">${esc(p.label)}</label><input class="in" id="f-${p.id}" name="${p.id}" type="${p.type}" value="${esc(S.a[p.id]||"")}" placeholder="${esc(p.ph)}" autocomplete="${p.type==="tel"?"tel":"email"}"></div>`).join("")}</div>`;
+  return "";
+}
+function qblock(f){
+  if(f.type==="termo") return `<div class="q" data-q="${f.id}">${termoHTML()}</div>`;
+  if(f.type==="files") return `<div class="q" data-q="${f.id}">${filesHTML()}</div>`;
+  if(f.type==="review") return `<div class="q" data-q="${f.id}" id="review"></div>`;
+  const tag = (f.type==="text"||f.type==="area") ? "label" : "span";
+  const head = f.type==="check" ? "" : `<${tag} class="lb" id="l-${f.id}" ${tag==="label"?`for="f-${f.id}"`:""}>${labelHTML(f)}${f.req?'<span class="rq" aria-label="obrigatória">*</span>':""}</${tag}>${f.hint?`<p class="ht">${esc(f.hint)}</p>`:""}`;
+  return `<div class="q" data-q="${f.id}" ${visible(f,S.a)?"":"hidden"}>${head}${ctrl(f)}<div class="err" id="e-${f.id}" hidden></div></div>`;
+}
+function labelHTML(f){
+  let h = esc(f.label || ""); const g = f.gloss;
+  if(g && g.t && g.d){
+    const t = esc(g.t), i = h.toLowerCase().indexOf(t.toLowerCase());
+    if(i >= 0){ const gid = `dfn-${f.id}`; h = h.slice(0,i) + `<span class="dfn" tabindex="0" aria-describedby="${gid}">${h.slice(i, i+t.length)}<span class="dfn-tip" id="${gid}" role="tooltip">${esc(g.d)}</span></span>` + h.slice(i+t.length); }
+  }
+  return h;
+}
+function glFit(el){ const tip = el && el.querySelector(".dfn-tip"); if(!tip) return; tip.style.setProperty("--dx","0px"); const r = tip.getBoundingClientRect(), c = (el.closest(".q") || document.body).getBoundingClientRect(), over = r.right - c.right; tip.style.setProperty("--dx", over > 0 ? `${-Math.min(over, Math.max(0, r.left - c.left))}px` : "0px"); }
+document.addEventListener("mouseover", e => { const g = e.target.closest && e.target.closest(".dfn"); if(g && !g.contains(e.relatedTarget)) glFit(g); });
+document.addEventListener("focusin", e => { const g = e.target.closest && e.target.closest(".dfn"); if(g) glFit(g); });
+document.addEventListener("click", e => { const g = e.target.closest && e.target.closest(".dfn"); document.querySelectorAll(".dfn.on").forEach(x => { if(x !== g) x.classList.remove("on"); }); if(g){ e.preventDefault(); g.classList.toggle("on"); glFit(g); } });
+document.addEventListener("keydown", e => { if(e.key === "Escape") document.querySelectorAll(".dfn.on, .dfn:focus").forEach(x => { x.classList.remove("on"); x.blur(); }); });
+function termoHTML(){
+  return `<div class="termo"><h3>O que fazemos com as suas respostas</h3><ul>
+  <li>Documentar o estado, os usos e a memória das obras de Lina Bo Bardi no Brasil e apoiar ações de conservação junto aos órgãos de patrimônio e às instituições que cuidam de cada obra.</li>
+  <li><b>O que pode ser divulgado:</b> o que você contar sobre a obra e os arquivos que você autorizar.</li>
+  <li><b>O que nunca é divulgado:</b> telefone, e-mail e o seu nome (se você preferir não aparecer).</li>
+  <li><b>O que não perguntamos:</b> religião, cor ou raça, saúde, orientação sexual ou opinião política.</li>
+  <li><b>Respeito a quem mora:</b> algumas obras são casas habitadas. Não fotografe moradores nem o interior sem autorização.</li>
+  <li>Pedir acesso, correção ou exclusão dos seus dados a qualquer momento, pelo protocolo que você recebe no final.</li></ul>
+  <p class="who">Responsável: ${esc(F.equipe)}. Contato: ${esc(F.contato)}. Base legal: Lei 13.709/2018 (LGPD).</p></div>`;
+}
+function filesHTML(){
+  return `<div class="tips">
+   <div class="tip"><b>Foto de hoje</b><span>a obra inteira e os detalhes que preocupam</span></div>
+   <div class="tip"><b>Foto antiga</b><span>de família, de jornal, de cartão-postal</span></div>
+   <div class="tip"><b>Desenho ou planta</b><span>croquis, plantas, projetos, maquetes</span></div>
+   <div class="tip"><b>Vídeo curto</b><span>até 1 minuto, um percurso pela obra ou um evento</span></div>
+   <div class="tip"><b>Áudio</b><span>um depoimento de quem viveu a obra</span></div>
+   <div class="tip"><b>Documento</b><span>folheto, programa de teatro, ingresso, matéria</span></div></div>
+   <p class="note" style="margin:0 0 14px">Os arquivos seguem junto com o registro quando você tocar em Enviar, no final.</p>
+   <div class="drop" id="drop" tabindex="0" role="button" aria-describedby="drop-d"><b>Toque para escolher arquivos ou arraste aqui</b><span id="drop-d">JPG, PNG, PDF, MP3 ou MP4 · até ${MAX_ARQ} arquivos de até ${MAX_MB} MB</span></div>
+   <input type="file" id="fileinp" multiple accept=".jpg,.jpeg,.png,.heic,.webp,.pdf,.mp3,.m4a,.wav,.mp4,.mov" hidden>
+   <div class="err" id="e-_files" hidden></div>
+   <div class="files" id="files"></div>`;
+}
+function fileCard(x){
+  const kind = x.kind, b = BLOBS.get(x.key);
+  const prev = b && kind==="img" ? `<img alt="" src="${b.url}">` : b && kind==="vid" ? `<video src="${b.url}" muted playsinline></video>` : `<span>${kind==="aud"?"ÁUDIO":kind==="pdf"?"PDF":"ARQUIVO"}</span>`;
+  return `<div class="fl" data-k="${x.key}"><div class="th">${prev}</div><div>
+   <div class="fn"><b>${esc(x.name)} <span class="ht" style="font-weight:400">· ${(x.size/1048576).toFixed(1)} MB</span></b><button type="button" data-rm="${x.key}">Remover</button></div>
+   <div class="two"><div><label class="t" for="fa-${x.key}">Quem fez este registro? *</label><input class="in" id="fa-${x.key}" data-fk="${x.key}" data-ff="autoria" value="${esc(x.autoria)}" placeholder="Nome de quem fotografou, gravou ou desenhou"></div>
+   <div><label class="t" for="fy-${x.key}">Ano aproximado *</label><input class="in" id="fy-${x.key}" data-fk="${x.key}" data-ff="ano" inputmode="numeric" maxlength="4" value="${esc(x.ano)}" placeholder="Ex.: 1998"></div></div>
+   <div style="margin-top:10px"><label class="t" for="fd-${x.key}">O que aparece? Que parte da obra?</label><input class="in" id="fd-${x.key}" data-fk="${x.key}" data-ff="desc" value="${esc(x.desc)}"></div>
+   <div style="margin-top:10px"><span class="t" style="font-size:14px;font-weight:600;display:block;margin-bottom:4px" id="fp-${x.key}">As pessoas que aparecem concordam com a divulgação?</span><div class="chips" role="radiogroup" aria-labelledby="fp-${x.key}">${["Sim","Não aparece ninguém identificável","Não sei"].map(o=>`<label class="chip"><input type="radio" name="fp-${x.key}" data-fk="${x.key}" data-ff="pessoas" value="${esc(o)}" ${x.pessoas===o?"checked":""}><span>${esc(o)}</span></label>`).join("")}</div></div>
+   ${b && kind==="aud" ? `<audio controls src="${b.url}"></audio>` : ""}${b ? "" : `<p class="ht" style="margin:8px 0 0;color:var(--red)">A página foi recarregada e o arquivo saiu da memória. Remova este item e escolha o arquivo de novo.</p>`}
+   <div class="err" id="fe-${x.key}" hidden></div></div></div>`;
+}
+function renderFiles(){ const box = $("#files"); if(box) box.innerHTML = S.files.map(fileCard).join(""); }
+
+function renderStep(focus){
+  if(S.sent){ renderDone(); return; }
+  const st = STEPS[S.step], box = $("#formbox");
+  const ob = S.a.obra, obraTag = S.step>1 && ob ? `<p class="obsel">${OBRA_IMG[ob]?`<img src="${OBRA_IMG[ob]}" alt="">`:""}<span>${esc(ob.startsWith("Outra") ? (S.a.obra_outra||"Outra obra") : ob)}</span></p>` : "";
+  const pv = PREVIEW ? `<div class="pv"><span>Pré-visualização do rascunho. Só você está vendo estas mudanças.</span><button type="button" class="btn" id="pv-exit">Sair da pré-visualização</button></div>` : "";
+  const ap = F.apresentacao || {}, paras = t => String(t||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join("");
+  const intro = S.step===0 && (ap.texto || ap.lina || ap.aviso) ? `<section class="intro" aria-labelledby="intro-t">${ap.aviso?`<p class="badge">Protótipo em teste</p><p class="avs">${esc(ap.aviso)}</p>`:""}${ap.texto?`<h2 id="intro-t">Sobre este formulário</h2>${paras(ap.texto)}`:""}${ap.lina?`<h3${ap.texto?"":' id="intro-t"'}>Quem foi Lina Bo Bardi</h3>${paras(ap.lina)}<p><a href="#sobre">Conheça as obras e o método na aba Sobre</a></p>`:""}</section>` : "";
+  box.innerHTML = `${pv}${intro}<div class="sh">${st.k?`<span class="k">${esc(st.k)}</span>`:""}<h1 tabindex="-1" id="sh"${st.title?"":' class="vh"'}>${esc(st.title || st.short || st.k)}</h1>${obraTag}<p>${esc(st.intro)}</p></div>
+   <form id="frm" novalidate>${st.fields.map(qblock).join("")}
+   <div class="navb">${S.step===STEPS.length-1?`<p class="sst" id="sendst" role="alert"></p>`:""}${S.step>0?`<button type="button" class="btn" id="back">Voltar</button>`:`<span class="saved" id="saved"></span>`}
+   ${S.step<STEPS.length-1?`<button type="submit" class="btn pri">Continuar</button>`:`<button type="submit" class="btn pri" id="send">Enviar registro</button>`}</div></form>`;
+  $("#aside").hidden = !((st.why||[]).length || st.src);
+  $("#aside").innerHTML = `<h3>Por que perguntamos isso</h3><ul>${(st.why||[]).map(w=>`<li>${esc(w)}</li>`).join("")}</ul>${st.src?`<p class="src">${esc(st.src)}</p>`:""}`;
+  if(st.id==="acervo") renderFiles();
+  if(st.id==="revisao") $("#review").innerHTML = reviewHTML(S.a, S.files, true);
+  setupMics(); paintProgress(); saveDraft();
+  if(focus){ $("#sh").focus({preventScroll:true}); window.scrollTo({top:0, behavior:"smooth"}); }
+}
+function refreshDynamic(changed){
+  STEPS[S.step].fields.forEach(f => {
+    const q = $(`[data-q="${f.id}"]`); if(!q) return;
+    if(f.show || f.hide) q.hidden = !visible(f, S.a);
+    if(f.optsFrom && changed !== f.id){ const o = optsOf(f); if(!o.includes(S.a[f.id])) delete S.a[f.id]; const holder = q.querySelector(".chips"); if(holder) holder.outerHTML = ctrl(f); }
+    if(f.max && changed === f.id){ const cur = S.a[f.id]||[]; $$(`input[name="${f.id}"]`, q).forEach(i => i.disabled = cur.length>=f.max && !i.checked); const c = $(`#c-${f.id}`); if(c) c.textContent = `${cur.length} de ${f.max} escolhidas`; }
+  });
+}
+
+/* ---------- validação ---------- */
+function setErr(id, msg){ const e = $(`#e-${id}`), q = $(`[data-q="${id}"]`); if(e){ e.textContent = msg||""; e.hidden = !msg; } if(q) q.classList.toggle("bad", !!msg); }
+function fileOk(x){ const y = +x.ano; return x.autoria.trim() && y>=1850 && y<=YEAR; }
+function validate(){
+  const st = STEPS[S.step]; let first = null;
+  const fail = (id, msg) => { setErr(id, msg); if(!first) first = id; };
+  st.fields.forEach(f => {
+    if(f.type==="termo"||f.type==="review") return;
+    setErr(f.id, "");
+    if(!visible(f, S.a)) return;
+    if(f.id==="_contato"){ const w=(S.a.whatsapp||"").replace(/\D/g,""), m=(S.a.email||"").trim(); if(!w && !m) fail(f.id,"Deixe pelo menos um contato."); else if(w && w.length<10) fail(f.id,"Confira o número com DDD."); else if(m && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) fail(f.id,"Confira o e-mail."); return; }
+    if(f.type==="files"){ let bad=false; S.files.forEach(x=>{ const e=$(`#fe-${x.key}`); let m=""; if(!x.autoria.trim()) m="Diga quem fez este registro."; else if(!fileOk(x)) m=`Coloque um ano entre 1850 e ${YEAR}.`; if(e){e.textContent=m;e.hidden=!m;} $(`.fl[data-k="${x.key}"]`)?.classList.toggle("bad",!!m); if(m) bad=true; }); if(bad) fail("_files","Alguns arquivos estão sem autoria ou ano."); else if(S.files.some(x=>!BLOBS.get(x.key))) fail("_files","Alguns arquivos precisam ser escolhidos de novo."); return; }
+    const v = S.a[f.id];
+    const empty = v===undefined || v===null || v==="" || v===false || (Array.isArray(v)&&!v.length) || (typeof v==="string"&&!v.trim());
+    if(f.req && empty) fail(f.id, f.type==="check" ? "É preciso marcar para continuar." : f.type==="many" ? "Escolha pelo menos uma opção." : (f.type==="one"||f.type==="pick"||f.type==="scale") ? "Escolha uma opção." : f.type==="faixa" ? "Escolha a sua faixa de idade." : "Esta resposta é obrigatória.");
+  });
+  if(first){ const q = $(`[data-q="${first}"]`); q?.scrollIntoView({behavior:"smooth", block:"center"}); q?.querySelector("input:not([disabled]),textarea,button")?.focus({preventScroll:true}); }
+  return !first;
+}
+
+/* ---------- eventos do formulário ---------- */
+const box = $("#formbox");
+function setFaixa(id, n){
+  const f = fieldById(id); if(!f) return;
+  const k = Math.max(0, Math.min(f.opts.length-1, n)), val = f.opts[k];
+  S.a[id] = val;
+  const w = $(`#fx-${id}`); if(w){ w.classList.add("on"); $(`#fxv-${id}`).textContent = val; const r = $(`#f-${id}`); if(+r.value !== k) r.value = k; r.setAttribute("aria-valuetext", val); $$(`[data-fxt="${id}"]`, w).forEach(b => b.classList.toggle("on", +b.dataset.n === k)); }
+  setErr(id, ""); refreshDynamic(id); saveDraft();
+}
+box.addEventListener("input", e => {
+  const t = e.target;
+  if(t.dataset.fx){ setFaixa(t.dataset.fx, +t.value); return; }
+  if(t.dataset.fk){ const x = S.files.find(z=>z.key===t.dataset.fk); if(x) x[t.dataset.ff] = t.value; const er = $(`#fe-${t.dataset.fk}`); if(er && !er.hidden && x && fileOk(x)){ er.hidden = true; $(`.fl[data-k="${t.dataset.fk}"]`)?.classList.remove("bad"); if(!$$(".fl.bad").length) setErr("_files",""); } saveDraft(); return; }
+  if(t.dataset.mx){ S.a[t.dataset.mx] = {...(S.a[t.dataset.mx]||{}), [t.dataset.row]: t.value}; saveDraft(); return; }
+  const id = t.name; if(!id) return;
+  const f = fieldById(id); if(!f) return;
+  if(f.type==="many") S.a[id] = $$(`input[name="${id}"]:checked`, box).map(i=>i.value);
+  else if(f.type==="check") S.a[id] = t.checked;
+  else S.a[id] = t.value;
+  const excl = f.excl;
+  if(excl){ if(t.value===excl && t.checked){ S.a[id]=[excl]; $$(`input[name="${id}"]`,box).forEach(i=>i.checked = i.value===excl); } else if((S.a[id]||[]).includes(excl) && t.value!==excl){ S.a[id] = S.a[id].filter(r=>r!==excl); $$(`input[name="${id}"]`,box).forEach(i=>{ if(i.value===excl) i.checked=false; }); } }
+  setErr(id==="whatsapp"||id==="email" ? "_contato" : id, "");
+  refreshDynamic(id); saveDraft();
+});
+box.addEventListener("click", e => {
+  const fxt = e.target.closest("[data-fxt]"); if(fxt){ setFaixa(fxt.dataset.fxt, +fxt.dataset.n); $(`#f-${fxt.dataset.fxt}`)?.focus(); return; }
+  if(e.target.dataset && e.target.dataset.fx){ if(S.a[e.target.dataset.fx] === undefined) setFaixa(e.target.dataset.fx, +e.target.value); return; }
+  const sc = e.target.closest("[data-sc]");
+  if(sc){ S.a[sc.dataset.sc] = +sc.dataset.n; $$(`[data-sc="${sc.dataset.sc}"]`).forEach(b=>b.setAttribute("aria-pressed", b===sc)); setErr(sc.dataset.sc,""); saveDraft(); return; }
+  if(e.target.closest("#back")){ go(S.step-1); return; }
+  if(e.target.closest("#pv-exit")){ exitPreview(); return; }
+  const ed = e.target.closest("[data-edit]"); if(ed){ go(+ed.dataset.edit); return; }
+  const rm = e.target.closest("[data-rm]"); if(rm){ const k = rm.dataset.rm, b = BLOBS.get(k); if(b) URL.revokeObjectURL(b.url); BLOBS.delete(k); S.files = S.files.filter(x=>x.key!==k); renderFiles(); saveDraft(); return; }
+  if(e.target.closest("#drop")) $("#fileinp").click();
+  const act = e.target.closest("[data-act]"); if(act) doneAction(act.dataset.act);
+});
+box.addEventListener("keydown", e => { if(e.target.id==="drop" && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); $("#fileinp").click(); } });
+box.addEventListener("change", e => { if(e.target.id==="fileinp"){ addFiles([...e.target.files]); e.target.value=""; } });
+box.addEventListener("dragover", e => { const d=e.target.closest("#drop"); if(d){ e.preventDefault(); d.classList.add("over"); } });
+box.addEventListener("dragleave", e => { const d=e.target.closest("#drop"); if(d) d.classList.remove("over"); });
+box.addEventListener("drop", e => { const d=e.target.closest("#drop"); if(d){ e.preventDefault(); d.classList.remove("over"); addFiles([...e.dataTransfer.files]); } });
+box.addEventListener("submit", e => { e.preventDefault(); if(!validate()) return; if(S.step===STEPS.length-1) send(); else go(S.step+1); });
+$("#steps").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if(b && !b.disabled) go(+b.dataset.go); });
+function go(i){ S.step = Math.max(0, Math.min(STEPS.length-1, i)); S.maxStep = Math.max(S.maxStep, S.step); stopMic(); renderStep(true); }
+
+const EXT = {jpg:"img",jpeg:"img",png:"img",webp:"img",heic:"img",pdf:"pdf",mp3:"aud",m4a:"aud",wav:"aud",mp4:"vid",mov:"vid"};
+function addFiles(list){
+  let msg = "";
+  for(const file of list){
+    const ext = (file.name.split(".").pop()||"").toLowerCase(), kind = EXT[ext];
+    if(!kind){ msg = `${file.name}: formato não aceito.`; continue; }
+    if(file.size > MAX_MB*1048576){ msg = `${file.name}: passa de ${MAX_MB} MB.`; continue; }
+    if(S.files.length >= MAX_ARQ){ msg = `Limite de ${MAX_ARQ} arquivos.`; break; }
+    const key = "a" + Math.random().toString(36).slice(2,9);
+    BLOBS.set(key, {file, url: URL.createObjectURL(file)});
+    S.files.push({key, name:file.name, size:file.size, kind, autoria:"", ano:"", desc:"", pessoas:""});
+  }
+  setErr("_files", msg); renderFiles(); saveDraft();
+}
+
+/* ---------- ditado ---------- */
+let micOn = null;
+function setupMics(){ $$("[data-mic]").forEach(b => b.hidden = !CAP.dict); }
+function stopMic(){ if(micOn && CAP.dict) CAP.dict.stop().catch(()=>{}); }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-mic]"); if(!b || !CAP.dict) return;
+  if(micOn === b.dataset.mic){ CAP.dict.stop().catch(()=>{}); return; }
+  if(micOn) CAP.dict.stop().catch(()=>{});
+  micOn = b.dataset.mic;
+  CAP.dict.start().catch(err => { micOn = null; markMic(); if(err && (err.code==="not_granted"||err.message==="not_granted")){ CAP.dict = null; setupMics(); } });
+  markMic();
+});
+function markMic(){ $$("[data-mic]").forEach(b => { const on = b.dataset.mic===micOn; b.classList.toggle("live", on); b.querySelector("span").textContent = on ? "Ouvindo… toque para parar" : "Falar em vez de digitar"; }); }
+
+/* ---------- revisão e envio ---------- */
+function show(v){ if(Array.isArray(v)) return v.join(", "); if(v===true) return "Sim"; if(v && typeof v==="object") return Object.entries(v).map(([k,x])=>`${k}: ${x}`).join("\n"); return v==null ? "" : String(v); }
+function reviewHTML(a, files, editable){
+  const known = new Set();
+  let out = STEPS.slice(0, -1).map((s, i) => {
+    let rows = "";
+    s.fields.forEach(f => {
+      (f.parts || [f]).forEach(p => known.add(p.id));
+      if(f.type==="termo") return;
+      if(f.type==="files"){ rows += (files||[]).map(x=>`<dt>${esc(x.name)}</dt><dd>${esc([x.autoria, x.ano, x.desc, x.pessoas && "Pessoas concordam: "+x.pessoas, x.status].filter(Boolean).join(" · "))}${x.assetId && /^[\w-]+$/.test(x.assetId) && x.kind==="img" ? `<div class="gal"><a href="/_blob/${x.assetId}" target="_blank" rel="noopener"><img alt="" src="/_blob/${x.assetId}"></a></div>`:""}</dd>`).join("") || `<dt>Arquivos</dt><dd>Nenhum</dd>`; return; }
+      if(!editable && f.hide && a[f.id]===undefined) return;
+      if(editable && !visible(f, a)) return;
+      (f.parts || [f]).forEach(p => { const v = show(a[p.id]); if(!v) return; rows += `<dt>${esc(p.rl || p.label)}</dt><dd>${esc(p.type==="scale" ? v+" de 5" : v)}</dd>`; });
+    });
+    return `<div class="rv"><h3>${esc(s.title)}${editable?`<button type="button" data-edit="${i}">Editar</button>`:""}</h3><dl>${rows||"<dt>Sem respostas</dt><dd></dd>"}</dl></div>`;
+  }).join("");
+  if(!editable){
+    const extra = Object.keys(a).filter(k => !known.has(k) && show(a[k]));
+    if(extra.length) out += `<div class="rv"><h3>Outras respostas</h3><dl>${extra.map(k=>`<dt>${esc(k)}</dt><dd>${esc(show(a[k]))}</dd>`).join("")}</dl></div>`;
+  }
+  return out;
+}
+function protocolo(){ return "LB-" + String(YEAR).slice(2) + "-" + Math.random().toString(36).slice(2,7).toUpperCase(); }
+function compactReg(reg){
+  const r = {}; Object.entries(reg.respostas).forEach(([k,v]) => { if(v===undefined || v===null || v==="" || (Array.isArray(v)&&!v.length)) return; r[k]=v; });
+  return { protocolo: reg.protocolo, criado: reg.criado, respostas: r, arquivos: reg.arquivos.map(x => ({name:x.name, kind:x.kind, autoria:x.autoria, ano:x.ano, desc:x.desc, pessoas:x.pessoas})) };
+}
+function sendReady(){ return uploadReady(); }
+function buildReg(pk){ return { protocolo: pk.protocolo, criado: pk.criado, respostas: JSON.parse(JSON.stringify(S.a)), arquivos: S.files.map(x => ({key:x.key, name:x.name, size:x.size, kind:x.kind, autoria:x.autoria, ano:x.ano, desc:x.desc, pessoas:x.pessoas, assetId:null, status:""})) }; }
+function pendReg(){ if(!S.pend) S.pend = { protocolo: protocolo(), criado: new Date().toISOString() }; return buildReg(S.pend); }
+function sheetId(cfg = F){ const m = String((cfg.google||{}).sheetUrl||"").match(/\/spreadsheets\/d\/([\w-]{20,})/); return m ? m[1] : ""; }
+function uploadReady(){ const u = F.google && F.google.uploadUrl; return !!(u && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)); }
+/* ---------- envio direto para a planilha da equipe ---------- */
+const MIME = {jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",heic:"image/heic",pdf:"application/pdf",mp3:"audio/mpeg",m4a:"audio/mp4",wav:"audio/wav",mp4:"video/mp4",mov:"video/quicktime"};
+function mimeOf(file){ const ext = (file.name.split(".").pop()||"").toLowerCase(); return file.type || MIME[ext] || "application/octet-stream"; }
+async function postEnvio(obj){
+  let r;
+  try{ r = await fetch(F.google.uploadUrl, {method:"POST", body: JSON.stringify(obj)}); }
+  catch(_){ throw new Error("Não conseguimos falar com a planilha da equipe. Confira a internet e tente de novo."); }
+  let j = null; try{ j = await r.json(); } catch(_){ j = null; }
+  if(!r.ok || !j) throw new Error("A planilha da equipe não respondeu. Tente de novo em instantes.");
+  if(!j.ok) throw new Error(j.erro || "Não foi possível gravar.");
+  return j;
+}
+function lerB64(file){ return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(",")[1] || ""); fr.onerror = () => rej(new Error("Não foi possível ler o arquivo neste aparelho.")); fr.readAsDataURL(file); }); }
+let ENVIANDO = false;
+addEventListener("beforeunload", e => { if(ENVIANDO){ e.preventDefault(); e.returnValue = ""; } });
+async function send(){
+  if(ENVIANDO) return;
+  const btn = $("#send"), st = $("#sendst");
+  const reg = pendReg(); reg.criado = S.pend.criado;
+  if(!uploadReady() || PREVIEW){
+    // sem planilha configurada: o registro fica só neste navegador
+    reg.arquivos.forEach(x => { x.status = "Ficha salva neste navegador"; });
+    LOCAL.push(reg); saveLocal();
+    S.sent = { reg, where: "local" }; S.pend = null; clearDraft(); renderStep(true); renderPainel(); return;
+  }
+  ENVIANDO = true;
+  if(btn){ btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span>Enviando…'; }
+  if(st) st.textContent = "";
+  try{
+    await postEnvio({acao: "registro", o: obraNome(reg.respostas), r: compactReg(reg)});
+  } catch(err){
+    ENVIANDO = false;
+    if(btn){ btn.disabled = false; btn.textContent = "Tentar de novo"; }
+    if(st) st.textContent = err.message + " Suas respostas continuam salvas neste aparelho.";
+    return;
+  }
+  reg.arquivos.forEach(x => { x.status = BLOBS.get(x.key) ? "fila" : "faltou"; });
+  S.sent = { reg, where: "planilha" }; S.pend = null; clearDraft();
+  renderStep(true);
+  await enviarArquivos();
+}
+async function enviarArquivos(){
+  const reg = S.sent && S.sent.reg; if(!reg) return;
+  ENVIANDO = true; paintArq();
+  for(const x of reg.arquivos){
+    if(x.status !== "fila" && x.status !== "erro") continue;
+    const b = BLOBS.get(x.key); if(!b){ x.status = "faltou"; continue; }
+    x.status = "enviando"; x.msg = ""; paintArq();
+    try{
+      const base64 = await lerB64(b.file);
+      await postEnvio({acao: "arquivo", protocolo: reg.protocolo, obra: obraNome(reg.respostas), nome: x.name, tipo: mimeOf(b.file), base64, autoria: x.autoria, ano: x.ano, descricao: x.desc, pessoas: x.pessoas});
+      x.status = "ok";
+    } catch(err){ x.status = "erro"; x.msg = err.message; }
+    paintArq();
+  }
+  ENVIANDO = false; paintArq();
+}
+const ARQ_ST = {fila:"Na fila", enviando:"Enviando…", ok:"Enviado", erro:"Não foi enviado", faltou:"Não foi enviado: a página foi recarregada antes"};
+function paintArq(){
+  const reg = S.sent && S.sent.reg, ul = $("#arq-list"); if(!reg || !ul) return;
+  const xs = reg.arquivos, ok = xs.filter(x => x.status==="ok").length;
+  const vai = xs.some(x => x.status==="fila" || x.status==="enviando"), erro = xs.some(x => x.status==="erro");
+  ul.innerHTML = xs.map(x => `<li class="${esc(x.status)}"><b>${esc(x.name)}</b><span>${x.status==="enviando"?'<span class="spin" aria-hidden="true"></span>':""}${esc(ARQ_ST[x.status]||"")}${x.msg ? ". " + esc(x.msg) : ""}</span></li>`).join("");
+  $("#arq-st").textContent = vai ? `Enviando os arquivos: ${ok} de ${xs.length} prontos. Não feche esta página até terminar.` : ok===xs.length ? (xs.length===1 ? "O arquivo chegou à equipe." : "Todos os arquivos chegaram à equipe.") : `${ok} de ${xs.length} arquivos enviados.`;
+  $("#arq-retry").hidden = vai || !erro;
+}
+function renderDone(){
+  const {reg, where} = S.sent, ok = where === "planilha", na = (reg.arquivos||[]).length;
+  const d = new Date(reg.criado), quando = `${d.toLocaleDateString("pt-BR")} às ${d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}`;
+  const topo = ok
+    ? `<div class="okb" role="status"><b>A equipe já recebeu as suas respostas.</b><span>Protocolo <b>${esc(reg.protocolo)}</b> · ${esc(quando)}</span></div>`
+    : `<p>Este formulário ainda não está ligado à planilha da equipe: o registro ficou guardado só neste navegador.</p><p style="margin:6px 0 0">Protocolo <b>${esc(reg.protocolo)}</b> · ${esc(quando)}</p>`;
+  const arqs = ok && na ? `<h3 class="dh">${na===1?"Seu arquivo":"Seus arquivos"}</h3><p class="ht" id="arq-st" aria-live="polite"></p><ul class="arql" id="arq-list"></ul><div class="row"><button type="button" class="btn" data-act="arq" id="arq-retry" hidden>Tentar enviar de novo</button></div>` : "";
+  $("#formbox").innerHTML = `<div class="done"><div class="sh"><span class="k">${ok?"Envio concluído":"Registro guardado"}</span><h1 tabindex="-1" id="sh">${ok?"Seu registro chegou à equipe":"Registro guardado neste navegador"}</h1></div>
+   ${topo}${arqs}
+   <h3 class="dh">Seu comprovante</h3><figure class="tkt"><img id="tk-img" alt="${esc(`Comprovante do levantamento Obras Lina Bo Bardi: ${obraNome(reg.respostas)}, ${quando}, protocolo ${reg.protocolo}`)}"><figcaption class="ht" id="tk-cap">Preparando o comprovante…</figcaption></figure>
+   <div class="row" style="margin-top:4px"><a class="btn pri" id="tk-dl" hidden>Salvar comprovante</a></div>
+   <h3 class="dh">O que acontece depois</h3>
+   <ol><li>A equipe junta o seu registro aos outros sobre a mesma obra na ficha de inventário.</li><li>Se faltar algo, alguém entra em contato pelo canal que você deixou.</li><li>O resultado é apresentado em roda de conversa com quem usa e cuida da obra.</li></ol>
+   <div class="row"><button type="button" class="btn" data-act="copy">Copiar resumo</button><button type="button" class="btn" data-act="new">Registrar outra obra</button></div>
+   <p class="saved" id="actmsg" aria-live="polite"></p>
+   <h2 class="fim">Obrigado por ajudar a cuidar das obras de Lina</h2></div>`;
+  $("#aside").hidden = false;
+  $("#aside").innerHTML = `<h3>Guarde o protocolo</h3><ul><li>Com ele você pede correção ou exclusão dos seus dados.</li><li>Contato da equipe: ${esc(F.contato)}</li></ul>`;
+  paintProgress();
+  showTicket(reg);
+  paintArq();
+}
+function resumo(reg){ const a = reg.respostas; return `Obras de Lina Bo Bardi\nProtocolo ${reg.protocolo}\nData ${new Date(reg.criado).toLocaleString("pt-BR")}\nObra: ${a.obra||""}\nEstado geral: ${a.estado_geral||""} de 5\nArquivos: ${reg.arquivos.length}`; }
+async function doneAction(k){
+  const reg = S.sent?.reg, m = $("#actmsg");
+  if(k==="new"){ if(ENVIANDO){ m.textContent = "Espere os arquivos terminarem de enviar."; return; } S.sent=null; S.pend=null; S.a={}; S.files=[]; S.step=0; S.maxStep=0; renderStep(true); return; }
+  if(k==="arq"){ enviarArquivos(); return; }
+  if(k==="copy"){ try{ await navigator.clipboard.writeText(resumo(reg)); m.textContent="Resumo copiado."; } catch(_){ m.textContent="Não foi possível copiar aqui. Anote o protocolo acima."; } }
+}
+
+
+/* ---------- ingresso (comprovante em imagem) ---------- */
+const TK = {W:1000, H:1880, red:"#e0251b", ink:"#151413", paper:"#f5f2ec", muted:"#6b655f"};
+let TK_BLOB = null;
+function tkImg(src){ return new Promise(r => { if(!src){ r(null); return; } const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; }); }
+function tkObra(a){
+  const op = a.obra || "";
+  if(op.startsWith("Outra")) return { nome: a.obra_outra || "Outra obra", sub: a.obra_cidade || "", img: null };
+  const base = op.replace(/\s*\(.*\)$/, ""), anos = (op.match(/\(([^)]*)\)\s*$/)||[])[1] || "";
+  const partes = base.split(","), nome = partes.shift().trim();
+  return { nome, sub: [partes.join(",").trim(), obraCidade(a), anos].filter(Boolean).join(" · "), img: OBRA_IMG[op] || null };
+}
+function tkWrap(x, text, maxW){
+  const out = []; let cur = "";
+  String(text).split(/\s+/).filter(Boolean).forEach(w => { const t = cur ? cur + " " + w : w; if(!cur || x.measureText(t).width <= maxW) cur = t; else { out.push(cur); cur = w; } });
+  if(cur) out.push(cur); return out;
+}
+function tkFit(x, text, maxW, from, to, maxLines, font){
+  for(let s = from; s >= to; s -= 4){ x.font = font(s); const l = tkWrap(x, text, maxW); if(l.length <= maxLines && l.every(t => x.measureText(t).width <= maxW)) return {s, l}; }
+  x.font = font(to); let l = tkWrap(x, text, maxW); if(l.length > maxLines){ l = l.slice(0, maxLines); l[maxLines-1] += "…"; } return {s:to, l};
+}
+function tkStretch(x, v){ if("fontStretch" in x) x.fontStretch = v; }
+function tkSpacing(x, v){ if("letterSpacing" in x) x.letterSpacing = v; }
+async function drawTicket(reg){
+  const {W, H} = TK, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  try{ await Promise.all(["800 60px Archivo", "700 60px Archivo", "500 30px 'Space Grotesk'", "700 30px 'Space Grotesk'"].map(f => document.fonts.load(f))); } catch(_){}
+  const a = reg.respostas || {}, ob = tkObra(a), d = new Date(reg.criado);
+  const dia = d.toLocaleDateString("pt-BR"), hora = d.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+  const [foto, wm] = await Promise.all([tkImg(ob.img), tkImg("img/wm-lina.png")]);
+  const R = 34, PY = 1430, NR = 34, M = 64;
+  x.save();
+  x.beginPath(); x.moveTo(R,0); x.lineTo(W-R,0); x.arcTo(W,0,W,R,R); x.lineTo(W,PY-NR); x.arc(W,PY,NR,-Math.PI/2,Math.PI/2,true); x.lineTo(W,H-R); x.arcTo(W,H,W-R,H,R); x.lineTo(R,H); x.arcTo(0,H,0,H-R,R); x.lineTo(0,PY+NR); x.arc(0,PY,NR,Math.PI/2,-Math.PI/2,true); x.lineTo(0,R); x.arcTo(0,0,R,0,R); x.closePath(); x.clip();
+  x.fillStyle = TK.paper; x.fillRect(0,0,W,H);
+
+  // faixa preta com o nome do levantamento
+  x.fillStyle = "#0d0d0d"; x.fillRect(0,0,W,140);
+  x.textBaseline = "alphabetic"; tkStretch(x,"expanded"); tkSpacing(x,"1px");
+  x.font = "800 44px Archivo"; x.fillStyle = "#fff"; x.fillText("OBRAS", M, 90);
+  const w1 = x.measureText("OBRAS ").width; x.fillStyle = TK.red; x.fillText("LINA BO BARDI", M + w1, 90);
+  tkSpacing(x,"0px");
+
+  // foto da obra em preto e branco
+  const FY = 140, FH = 560;
+  x.fillStyle = "#1a1a1a"; x.fillRect(0,FY,W,FH);
+  if(foto){
+    const o = document.createElement("canvas"); o.width = W; o.height = FH; const ox = o.getContext("2d");
+    const sc = Math.max(W/foto.naturalWidth, FH/foto.naturalHeight), dw = foto.naturalWidth*sc, dh = foto.naturalHeight*sc;
+    ox.drawImage(foto, (W-dw)/2, (FH-dh)/2, dw, dh);
+    try{ const im = ox.getImageData(0,0,W,FH), p = im.data; for(let i=0;i<p.length;i+=4){ let g = .299*p[i]+.587*p[i+1]+.114*p[i+2]; g = Math.max(0, Math.min(255, (g-128)*1.14+124)); p[i]=p[i+1]=p[i+2]=g; } ox.putImageData(im,0,0); } catch(_){}
+    x.drawImage(o, 0, FY);
+  }
+  const gr = x.createLinearGradient(0, FY+FH-260, 0, FY+FH); gr.addColorStop(0,"rgba(0,0,0,0)"); gr.addColorStop(1,"rgba(0,0,0,.62)");
+  x.fillStyle = gr; x.fillRect(0, FY+FH-260, W, 260);
+  if(wm){ const ww = 470, wh = ww*wm.naturalHeight/wm.naturalWidth; x.drawImage(wm, M-14, FY+FH-wh-28, ww, wh); }
+
+  // faixa vermelha
+  x.fillStyle = TK.red; x.fillRect(0, FY+FH, W, 84);
+  x.fillStyle = "#fff"; tkStretch(x,"expanded"); tkSpacing(x,"2px"); x.font = "800 30px Archivo";
+  x.fillText("INGRESSO", M, FY+FH+55);
+  x.font = "700 24px 'Space Grotesk'"; tkStretch(x,"normal"); tkSpacing(x,"1px"); x.textAlign = "right";
+  x.fillText("COMPROVANTE DE PARTICIPAÇÃO", W-M, FY+FH+53); x.textAlign = "left"; tkSpacing(x,"0px");
+
+  // obra
+  let y = FY+FH+84+110;
+  tkStretch(x,"semi-expanded");
+  const t = tkFit(x, ob.nome, W-2*M, 132, 52, 2, s => `800 ${s}px Archivo`);
+  x.fillStyle = TK.ink; x.font = `800 ${t.s}px Archivo`;
+  t.l.forEach((ln, i) => x.fillText(ln, M, y + i*t.s*1.02)); y += (t.l.length-1)*t.s*1.02;
+  tkStretch(x,"normal");
+  if(ob.sub){ const sb = tkFit(x, ob.sub, W-2*M, 32, 24, 2, s => `500 ${s}px 'Space Grotesk'`); x.fillStyle = TK.muted; x.font = `500 ${sb.s}px 'Space Grotesk'`; sb.l.forEach((ln,i) => x.fillText(ln, M, y + 58 + i*sb.s*1.3)); }
+
+  // campos
+  const CY = 1190, col = (W-2*M)/2;
+  x.strokeStyle = "#cfc9c1"; x.lineWidth = 2; x.beginPath(); x.moveTo(M, CY-70); x.lineTo(W-M, CY-70); x.stroke();
+  const campo = (lab, val, cx, cy, sz) => { x.fillStyle = TK.muted; tkStretch(x,"normal"); tkSpacing(x,"2px"); x.font = "700 22px 'Space Grotesk'"; x.fillText(lab, cx, cy); tkSpacing(x,"0px"); x.fillStyle = TK.ink; tkStretch(x,"semi-expanded"); x.font = `700 ${sz}px Archivo`; x.fillText(val, cx, cy + sz + 10); };
+  campo("DATA", dia, M, CY-14, 54); campo("HORÁRIO", hora, M+col, CY-14, 54);
+  campo("PROTOCOLO", reg.protocolo, M, CY+112, 54);
+
+  // picote
+  x.save(); x.globalCompositeOperation = "destination-out";
+  for(let px = 58; px < W-50; px += 26){ x.beginPath(); x.arc(px, PY, 5, 0, Math.PI*2); x.fill(); }
+  x.restore();
+
+  // canhoto
+  x.fillStyle = TK.ink; tkStretch(x,"expanded"); tkSpacing(x,"2px"); x.font = "800 28px Archivo";
+  x.fillText("ENTRADA FRANCA", M, PY+92); tkSpacing(x,"0px");
+  x.fillStyle = TK.muted; tkStretch(x,"normal"); x.font = "500 24px 'Space Grotesk'";
+  x.fillText("Levantamento colaborativo das obras de Lina no Brasil", M, PY+134);
+  // código de barras a partir do protocolo
+  let seed = [...reg.protocolo].reduce((h,ch) => (h*31 + ch.charCodeAt(0)) >>> 0, 7);
+  const rnd = () => (seed = (seed*1103515245 + 12345) >>> 0) / 4294967296;
+  let bx = M; const by = PY+170, bh = 120; x.fillStyle = TK.ink;
+  while(bx < W-M-6){ const bw = 3 + Math.floor(rnd()*4)*3; if(bx + bw > W-M) break; x.fillRect(bx, by, bw, bh); bx += bw + 3 + Math.floor(rnd()*3)*3; }
+  x.font = "500 22px 'Space Grotesk'"; tkSpacing(x,"6px"); x.fillText(reg.protocolo, M, by+bh+40); tkSpacing(x,"0px");
+  // aviso
+  x.strokeStyle = "#cfc9c1"; x.lineWidth = 2; x.beginPath(); x.moveTo(M, H-84); x.lineTo(W-M, H-84); x.stroke();
+  x.fillStyle = TK.muted; x.font = "500 22px 'Space Grotesk'"; x.textAlign = "center";
+  x.fillText("Este não é um ingresso oficial, apenas um comprovante de participação.", W/2, H-42); x.textAlign = "left";
+  x.restore();
+  return c;
+}
+async function showTicket(reg){
+  const img = $("#tk-img"), cap = $("#tk-cap"); if(!img) return;
+  try{
+    const c = await drawTicket(reg);
+    img.src = c.toDataURL("image/png");
+    TK_BLOB = await new Promise(r => c.toBlob(r, "image/png"));
+    const dl = $("#tk-dl");
+    if(dl && TK_BLOB){ dl.href = URL.createObjectURL(TK_BLOB); dl.download = `comprovante-${reg.protocolo}.png`; dl.hidden = false; }
+    if(cap) cap.textContent = "Se o botão não funcionar, toque e segure a imagem (no computador, clique com o botão direito) e escolha salvar.";
+  } catch(_){ if(cap) cap.textContent = "Não foi possível montar o comprovante aqui. Anote o protocolo."; }
+}
+
+/* ---------- armazenamento local ---------- */
+const LS = k => { try{ return localStorage.getItem(k); } catch(_){ return null; } };
+const LSset = (k, v) => { try{ localStorage.setItem(k, v); return true; } catch(_){ return false; } };
+let LOCAL = []; try{ LOCAL = JSON.parse(LS("lbb-local")||"[]"); } catch(_){ LOCAL = []; }
+function saveLocal(){ LSset("lbb-local", JSON.stringify(LOCAL)); }
+let dT = null;
+function saveDraft(){ clearTimeout(dT); dT = setTimeout(() => { const ok = LSset("lbb-draft", JSON.stringify({step:S.step, maxStep:S.maxStep, a:S.a, files:S.files})); const s = $("#saved"); if(s && ok && Object.keys(S.a).length) s.textContent = "Rascunho salvo neste aparelho"; }, 400); }
+function clearDraft(){ try{ localStorage.removeItem("lbb-draft"); } catch(_){} }
+
+/* ---------- painel ---------- */
+const EX = (p, d, a, arq) => ({protocolo:p, criado:d, exemplo:true, respostas:a, arquivos:arq||[]});
+const EXEMPLOS = [
+ EX("EX-01","2026-11-08T15:10:00Z",{obra:"Sesc Pompeia (1977–1986)", uso_atual:["Museu ou centro cultural","Esporte e lazer","Teatro ou espetáculos"], vinculo:"Frequento ou visito", tempo:"11 a 20 anos", ultima_visita:"Neste mês", frequencia_uso:"Todo dia", elementos:["Concreto aparente","Aberturas irregulares nas paredes","Relação com a rua e o bairro"], sabia_lina:"Sim", transmissao:["Visitas guiadas ou educativo","Redes sociais e vídeos"], acesso:"Aberta ao público", estado_geral:4, estado_partes:{"Estrutura":"Bom","Cobertura e telhado":"Regular","Pisos, rampas e escadas":"Bom","Mobiliário":"Regular"}, problemas:["Infiltração ou goteira"], riscos:["Uso excessivo ou turismo sem controle"], protecao:["Sim, pelo IPHAN (federal)","Sim, pelo órgão municipal"], demandas:["Manutenção regular","Documentação e acervo"], credito:"Meu nome", consent_imagem:"Autorizo o uso em inventários oficiais e plataformas públicas de divulgação, com crédito"},[{name:"deck-2025.jpg",kind:"img",autoria:"Arquivo pessoal",ano:"2025"}]),
+ EX("EX-02","2026-11-12T18:40:00Z",{obra:"Igreja do Espírito Santo do Cerrado, Jaraguá (1976–1982)", uso_atual:["Igreja ou espaço religioso"], vinculo:"Faço parte de grupo que usa o espaço (companhia, fiéis, coletivo)", tempo:"Mais de 20 anos", ultima_visita:"Neste mês", frequencia_uso:"Toda semana", elementos:["Materiais populares e artesanais","Árvores, jardins e água"], sabia_lina:"Sim", transmissao:["Pelos mais velhos e vizinhos"], acesso:"Só para quem usa (moradores, fiéis, equipe)", estado_geral:2, estado_partes:{"Cobertura e telhado":"Ruim","Fachadas":"Regular","Jardins e entorno":"Ruim","Luz, água e banheiros":"Regular"}, problemas:["Infiltração ou goteira","Mato, lixo ou entulho"], riscos:["Falta de verba","Falta de manutenção","Abandono"], risco_principal:"Falta de verba", protecao:["Sim, pelo órgão estadual"], demandas:["Restauro feito por especialistas","Participação da comunidade na gestão","Plano de conservação"], credito:"Nome do grupo ou instituição", consent_imagem:"Autorizo o uso em inventários oficiais e plataformas públicas de divulgação, com crédito"},[{name:"mutirao-1981.jpg",kind:"img",autoria:"Acervo da comunidade",ano:"1981"}]),
+ EX("EX-03","2026-11-20T11:05:00Z",{obra:"Ladeira da Misericórdia e Restaurante Coaty (1987–1989)", uso_atual:["Fechada ou sem uso","Em obras"], vinculo:"Moro ou trabalho no entorno", tempo:"6 a 10 anos", ultima_visita:"Nos últimos 6 meses", frequencia_uso:"Quase nunca", elementos:["Árvores, jardins e água","Relação com a rua e o bairro"], sabia_lina:"Não", transmissao:["Ninguém conta, não há informação"], acesso:"Fechada", estado_geral:1, estado_partes:{"Estrutura":"Ruim","Fachadas":"Ruim","Esquadrias (janelas e portas)":"Ruim","Pisos, rampas e escadas":"Regular"}, problemas:["Rachaduras ou concreto danificado","Peças originais retiradas ou trocadas","Pichação ou vandalismo"], riscos:["Abandono","Desconhecimento do valor da obra","Mudança de uso ou de gestor"], risco_principal:"Abandono", protecao:["Não sei"], demandas:["Reabrir ou ampliar o acesso público","Placas e informação sobre a obra e Lina","Participação da comunidade na gestão"], credito:"Sem identificação", consent_imagem:"Não vou enviar arquivos agora"}),
+ EX("EX-04","2026-11-26T09:30:00Z",{obra:"Teatro Gregório de Mattos, Barroquinha (anos 1980)", uso_atual:["Teatro ou espetáculos","Museu ou centro cultural"], vinculo:"Pesquiso ou estudo a obra", tempo:"1 a 5 anos", ultima_visita:"Há mais de 1 ano", frequencia_uso:"Só em eventos ou datas especiais", elementos:["Rampas, passarelas e escadas","Concreto aparente"], sabia_lina:"Sim", transmissao:["Escola ou universidade","Livros e exposições"], acesso:"Aberta com agendamento ou ingresso", estado_geral:3, estado_partes:{"Estrutura":"Regular","Mobiliário":"Ruim","Luz, água e banheiros":"Regular"}, problemas:["Peças originais retiradas ou trocadas","Falta de acessibilidade"], riscos:["Obras ou reformas sem critério","Desconhecimento do valor da obra"], risco_principal:"Obras ou reformas sem critério", protecao:["Não sei"], demandas:["Recuperar elementos originais","Acessibilidade","Educativo e visitas guiadas"], credito:"Meu nome", consent_imagem:"Autorizo só para uso interno da equipe, sem divulgação pública"})
+];
+function dataset(){ const seen = new Set(), out = []; [...planilha, ...imported, ...shared, ...LOCAL, ...($("#p-ex").checked ? EXEMPLOS : [])].forEach(r => { const k = r && r.protocolo; if(k && seen.has(k)) return; if(k) seen.add(k); out.push(r); }); return out; }
+const OBRA_CIDADE = () => Object.fromEntries(obraGroups().flatMap(g => g.o.map(o => [o, g.g])));
+function obraNome(a){ return (a.obra||"").startsWith("Outra") ? (a.obra_outra || "Outra obra") : OBRA_CURTA(a.obra); }
+function obraCidade(a){ return (a.obra||"").startsWith("Outra") ? (a.obra_cidade||"") : (OBRA_CIDADE()[a.obra]||""); }
+function tally(rows, key, opts){ const c = new Map((opts||[]).map(o=>[o,0])); rows.forEach(r => { const v = r.respostas[key]; (Array.isArray(v)?v:v?[v]:[]).forEach(x => c.set(x, (c.get(x)||0)+1)); }); return [...c].filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]); }
+function bars(title, list, foot, accentTop, fmt){
+  if(!list.length) return `<div class="pb"><h3>${esc(title)}</h3><p class="ht">Sem dados ainda.</p></div>`;
+  const mx = Math.max(...list.map(x=>x[1])) || 1;
+  return `<div class="pb"><h3>${esc(title)}</h3>${list.slice(0,8).map(([k,n],i)=>`<div class="br"><span>${esc(k)}</span><span class="t"><i class="${accentTop&&i===0?"a":""}" style="width:${(n/mx*100).toFixed(1)}%"></i></span><em>${esc(fmt?fmt(n):n)}</em></div>`).join("")}<p class="ht" style="margin-top:6px">${esc(foot)}</p></div>`;
+}
+function parseImported(d){
+  const raw = String(d.registro || "");
+  try{
+    const txt = raw.startsWith("lz:") ? (window.LZString ? window.LZString.decompressFromBase64(raw.slice(3)) : "") : raw;
+    const r = JSON.parse(txt);
+    if(r && r.respostas) return {...r, fonte:"google", arquivos: r.arquivos || []};
+  } catch(_){}
+  return { protocolo: d.protocolo || "sem protocolo", criado: d.carimbo || "", fonte:"google", erro:true, respostas:{obra: d.obra || ""}, arquivos:[] };
+}
+/* ---------- painel: os dados chegam da página da equipe no Google (Apps Script) ---------- */
+// O Apps Script lê a planilha com a conta Google de quem abriu e repassa as linhas para esta página.
+const PAI_OK = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
+const planGot = {};
+let planUrl = "", painelOuvindo = false;
+function planRows(payload){
+  let pl = payload; if(typeof pl === "string"){ try{ pl = JSON.parse(pl); } catch(_){ pl = {}; } }
+  const vals = pl && Array.isArray(pl.values) ? pl.values : [];
+  return vals.filter(v => Array.isArray(v) && String(v[1]||"").trim()).map(v => ({...parseImported({carimbo: v[0], protocolo: String(v[1]).trim(), obra: v[2], registro: v[3]}), fonte: "planilha"}));
+}
+function planMerge(){
+  planilha = [...(planGot.reg||[])].sort((a,b) => String(b.criado).localeCompare(String(a.criado)));
+  if(planilha.length && !exTouched) $("#p-ex").checked = false;
+  renderPainel();
+}
+function painelEscuta(){
+  if(painelOuvindo || MODE !== "equipe") return;
+  painelOuvindo = true;
+  addEventListener("message", e => {
+    if(!PAI_OK.test(e.origin) || !e.data || typeof e.data !== "object") return;
+    if(e.data.tipo === "obras-lina-dados"){
+      planGot.reg = planRows({values: Array.isArray(e.data.reg) ? e.data.reg : []});
+      if(typeof e.data.planilha === "string" && /^https:\/\/docs\.google\.com\//.test(e.data.planilha)) planUrl = e.data.planilha;
+      planState = "ok"; planAt = Date.now(); planMerge();
+    } else if(e.data.tipo === "obras-lina-erro"){
+      planGot.reg = []; planilha = [];
+      planState = /permiss|access|acesso|autoriz|not found|não encontr/i.test(String(e.data.msg||"")) ? "err:sem_acesso" : "err:falha";
+      renderPainel();
+    }
+  });
+  if(window.parent !== window){ planState = "loading"; try{ window.parent.postMessage({tipo: "obras-lina-pronto"}, "*"); } catch(_){} }
+  else planState = "fora";
+  renderPainel();
+}
+function planMsg(c){
+  if(c === "sem_acesso") return "Sua conta Google não tem acesso à planilha da equipe. Peça a quem cuida da planilha para compartilhá-la com você.";
+  return "Não foi possível ler a planilha agora. O painel tenta de novo a cada minuto.";
+}
+function renderPainel(){
+  const rows = dataset(), N = rows.length, note = $("#p-note"), msgs = [];
+  if(sharedState==="loading") msgs.push("Carregando registros da base da equipe…");
+  if(sharedState==="slow") msgs.push("A base da equipe ainda não respondeu. Os números abaixo podem estar incompletos.");
+  if(sharedState==="off" && planState!=="ok" && !(MODE==="equipe" && planState)) msgs.push("Modo demonstração: aparecem os registros feitos neste navegador" + ($("#p-ex").checked ? " e quatro exemplos fictícios." : "."));
+  if(planState === "loading") msgs.push("Lendo a planilha da equipe…");
+  else if(planState === "ok") msgs.push(`Registros lidos da planilha da equipe${planAt ? " às " + new Date(planAt).toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"}) : ""}. O painel se atualiza sozinho a cada minuto.`);
+  else if(planState === "fora") msgs.push("Os registros da equipe aparecem aqui só quando o painel é aberto pelo link da equipe. Por enquanto, só os exemplos fictícios.");
+  else if(planState.startsWith("err:")) msgs.push(planMsg(planState.slice(4)));
+  note.textContent = msgs.join(" "); note.hidden = !msgs.length;
+  const sh = planUrl, link = $("#p-sheet");
+  if(sh && /^https:\/\/docs\.google\.com\//.test(sh)){ link.href = sh; link.hidden = false; } else link.hidden = true;
+  const est = rows.map(r=>+r.respostas.estado_geral).filter(Boolean);
+  const media = est.length ? est.reduce((a,b)=>a+b,0)/est.length : null;
+  const obras = new Set(rows.map(r=>obraNome(r.respostas))).size;
+  const naoSabia = rows.filter(r=>r.respostas.sabia_lina==="Não").length;
+  const arq = rows.reduce((a,r)=>a+(r.arquivos||[]).length,0);
+  const base = `Base: ${N} registro${N===1?"":"s"}.`;
+  $("#p-kpis").innerHTML = [["hot",N,"registros"],["",obras,"obras diferentes"],["",media?media.toFixed(1).replace(".",","):"–","estado geral médio, de 1 a 5"],["",N?Math.round(naoSabia/N*100)+"%":"–","não sabiam que a obra é de Lina"],["",arq,"arquivos no acervo"]].map(([c,b,s])=>`<div class="kpi ${c}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  const porObra = new Map(); rows.forEach(r => { const k = obraNome(r.respostas); porObra.set(k,(porObra.get(k)||0)+1); });
+  const ruim = elemRows().map(el => { let t=0, r=0; rows.forEach(x => { const v = (x.respostas.estado_partes||{})[el]; if(v && v!=="Não sei"){ t++; if(v==="Ruim") r++; } }); return [el, t ? Math.round(r/t*100) : -1]; }).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]);
+  $("#p-bars").innerHTML =
+    bars("Registros por obra", [...porObra].sort((a,b)=>b[1]-a[1]), base) +
+    bars("Partes mais citadas em estado ruim", ruim, "Percentual de avaliações Ruim entre quem avaliou a parte.", true, n=>n+"%") +
+    bars("Riscos mais citados", tally(rows,"riscos",optList("riscos")).filter(x=>x[0]!=="Nenhum risco agora"), base, true) +
+    bars("Demandas prioritárias", tally(rows,"demandas",optList("demandas")), base, true) +
+    bars("Acesso hoje", tally(rows,"acesso",optList("acesso")), base) +
+    bars("Como a história circula", tally(rows,"transmissao",optList("transmissao")), base);
+  const tag = r => r.exemplo ? '<span class="tag">exemplo fictício</span>' : r.fonte==="google" ? '<span class="tag gf">Google Forms</span>' : "";
+  $("#p-tbl").innerHTML = N ? `<thead><tr><th>Obra</th><th>Cidade</th><th>Vínculo</th><th>Última visita</th><th>Estado</th><th>Maior risco</th><th>Arquivos</th><th>Protocolo</th></tr></thead><tbody>${rows.map(r=>{const a=r.respostas; return `<tr><td>${esc(obraNome(a))}${tag(r)}</td><td>${esc(obraCidade(a))}</td><td>${esc(a.vinculo||"")}</td><td>${esc(a.ultima_visita||"")}</td><td class="n">${esc(a.estado_geral||"")}</td><td>${esc(a.risco_principal || riscosReais(a)[0] || "Nenhum")}</td><td class="n">${(r.arquivos||[]).length}</td><td class="n">${esc(r.protocolo)}</td></tr>`;}).join("")}</tbody>` : `<tbody><tr><td>Nenhum registro ainda. Preencha um teste na aba Registrar ou ative os exemplos fictícios.</td></tr></tbody>`;
+  labelTables();
+  $("#p-fichas").innerHTML = rows.map(r => `<details><summary>${esc(obraNome(r.respostas))} <span class="ht" style="margin:0">· ${esc(r.protocolo)} · ${esc(r.criado ? new Date(r.criado).toLocaleDateString("pt-BR") : "")}</span>${tag(r)}</summary>${r.erro ? `<p class="ht">Não foi possível ler este registro da planilha. Confira a linha ${esc(r.protocolo)} no Google.</p>` : reviewHTML(r.respostas, r.arquivos, false)}</details>`).join("") || `<p class="ht">Sem fichas.</p>`;
+}
+function csvCols(){ const extra = ALLF.filter(f=>f.id.startsWith("x_")).map(f=>f.id); return ["protocolo","criado","fonte","obra","cidade","nome_local","uso_atual","vinculo","tempo","ultima_visita","frequencia_uso","elementos","sabia_lina","transmissao","acesso","estado_geral",...elemRows().map(e=>"estado: "+e),"problemas","riscos","risco_principal","protecao","demandas","participar","credito","consent_imagem","n_arquivos",...extra]; }
+function csv(){
+  const cols = csvCols(), q = v => `"${String(v??"").replace(/"/g,'""')}"`;
+  const val = (r, c) => { const a = r.respostas; if(c==="protocolo") return r.protocolo; if(c==="criado") return r.criado; if(c==="fonte") return r.exemplo ? "exemplo" : (r.fonte||"site"); if(c==="n_arquivos") return (r.arquivos||[]).length; if(c==="obra") return obraNome(a); if(c==="cidade") return obraCidade(a); if(c.startsWith("estado: ")) return (a.estado_partes||{})[c.slice(8)]||""; const v = a[c]; return Array.isArray(v) ? v.join(" | ") : show(v); };
+  return "﻿" + [cols.join(";")].concat(dataset().map(r => cols.map(c => q(val(r,c))).join(";"))).join("\n");
+}
+$("#p-csv").addEventListener("click", async () => {
+  const data = csv(), note = $("#p-note");
+  if(CAP.dl){ try{ await CAP.dl.save({filename:"obras-de-lina.csv", data}); return; } catch(_){} }
+  try{ await navigator.clipboard.writeText(data); note.hidden=false; note.textContent = "CSV copiado. Cole numa planilha (separador ponto e vírgula)."; } catch(_){ note.hidden=false; note.textContent = "Não foi possível exportar daqui."; }
+});
+let exTouched = false;
+$("#p-ex").addEventListener("change", () => { exTouched = true; renderPainel(); });
+function labelTables(){ $$("table.stack").forEach(t => { const hs = [...(t.tHead?.rows[0]?.cells||[])].map(c=>c.textContent); $$("tbody tr", t).forEach(tr => [...tr.cells].forEach((c,i) => { if(hs[i]) c.dataset.l = hs[i]; })); }); }
+
+/* ---------- editor da equipe ---------- */
+let DRAFT = null, draftSavedAt = null, dirty = false;
+const TYPES = {text:"Texto curto",area:"Texto longo",one:"Uma opção",many:"Várias opções",scale:"Escala de 1 a 5",faixa:"Barra de faixas",matrix:"Grade de avaliação",check:"Aceite",pick:"Lista de obras",two:"Contato"};
+function getPath(o, k){ return k.split(".").reduce((x, p) => x == null ? x : x[p], o); }
+function setPath(o, k, v){ const ps = k.split("."), last = ps.pop(); const t = ps.reduce((x, p) => (x[p] == null ? (x[p] = {}) : x[p]), o); if(v === undefined) delete t[last]; else t[last] = v; }
+function edField(si, fi, f){
+  const k = `steps.${si}.fields.${fi}`, lock = !!f.lock;
+  let opts = "";
+  if((f.type==="one"||f.type==="many") && !f.optsFrom && !f.fixed) opts = `<label class="t">Opções, uma por linha</label><textarea class="in" rows="${Math.min(10,(f.opts||[]).length+1)}" data-k="${k}.opts" data-lines>${esc((f.opts||[]).join("\n"))}</textarea>`;
+  if(f.optsFrom) opts = `<p class="ht">As opções vêm das respostas da pergunta anterior.</p>`;
+  if(f.type==="matrix") opts = `<div class="two"><div><label class="t">Linhas, uma por linha</label><textarea class="in" rows="${f.rows.length+1}" data-k="${k}.rows" data-lines>${esc(f.rows.join("\n"))}</textarea></div><div><label class="t">Colunas, uma por linha</label><textarea class="in" rows="${f.cols.length+1}" data-k="${k}.cols" data-lines>${esc(f.cols.join("\n"))}</textarea></div></div>`;
+  if(f.type==="scale") opts = `<div class="two"><div><label class="t">Texto do 1</label><input class="in" data-k="${k}.lo" value="${esc(f.lo)}"></div><div><label class="t">Texto do 5</label><input class="in" data-k="${k}.hi" value="${esc(f.hi)}"></div></div>`;
+  if(f.type==="pick") opts = `<p class="ht">A lista de obras e as fotos mudam pedindo ao Claude.</p>`;
+  return `<div class="edf ${f.hide?"off":""}"><div class="edh"><span class="tg">${esc(TYPES[f.type]||f.type)}</span>${lock?`<span class="ht" style="margin:0">Campo essencial</span>`:""}${f.id.startsWith("x_")?`<button type="button" class="lnk" data-del="${si}.${fi}">Excluir pergunta</button>`:""}</div>
+   <label class="t">Pergunta</label><input class="in" data-k="${k}.label" value="${esc(f.label||"")}">
+   ${f.type!=="check" ? `<label class="t">Texto de ajuda</label><input class="in" data-k="${k}.hint" value="${esc(f.hint||"")}">` : ""}
+   ${f.type!=="check" ? `<div class="two"><div><label class="t">Palavra com explicação (opcional)</label><input class="in" data-k="${k}.gloss.t" value="${esc((f.gloss||{}).t||"")}"></div><div><label class="t">Explicação ao passar o mouse</label><textarea class="in" rows="2" data-k="${k}.gloss.d">${esc((f.gloss||{}).d||"")}</textarea></div></div>` : ""}
+   ${opts}
+   <div class="row" style="margin-top:8px"><label class="sw"><input type="checkbox" data-k="${k}.req" ${f.req?"checked":""} ${lock||f.type==="two"?"disabled":""}> Obrigatória</label><label class="sw"><input type="checkbox" data-k="${k}.hide" ${f.hide?"checked":""} ${lock?"disabled":""}> Ocultar do formulário</label></div></div>`;
+}
+function renderEditor(){
+  const ebox = $("#ed-box"); if(!DRAFT) DRAFT = clone(PUBLISHED);
+  const d = DRAFT, g = d.google || {};
+  if(!d.apresentacao) d.apresentacao = {aviso:"", texto:"", lina:""};
+  let h = `<div class="eds"><h2>Envio e planilha</h2>
+    <p class="ht">${sendReady() ? "As respostas saem pela página de envio (script do Google) e ficam na aba Registros da planilha." : "Sem página de envio, quem responde pelo link público guarda o registro só no próprio navegador."}</p>
+    <label class="t" for="ed-upload">Endereço da página de envio (script do Google)</label>
+    <input class="in" id="ed-upload" data-k="google.uploadUrl" value="${esc(g.uploadUrl||"")}" placeholder="https://script.google.com/macros/s/…/exec">
+    <label class="t" for="ed-sheet">Link da planilha de respostas</label>
+    <input class="in" id="ed-sheet" data-k="google.sheetUrl" value="${esc(g.sheetUrl||"")}" placeholder="https://docs.google.com/spreadsheets/d/…"></div>
+   <div class="eds"><h2>Apresentação, antes das perguntas</h2>
+    <p class="ht">Aparece no começo do formulário. Para separar parágrafos, deixe uma linha em branco. Campo vazio some da página.</p>
+    <label class="t" for="ed-ap-aviso">Aviso de protótipo</label><textarea class="in" id="ed-ap-aviso" rows="2" data-k="apresentacao.aviso">${esc((d.apresentacao||{}).aviso||"")}</textarea>
+    <label class="t" for="ed-ap-texto">Sobre este formulário</label><textarea class="in" id="ed-ap-texto" rows="5" data-k="apresentacao.texto">${esc((d.apresentacao||{}).texto||"")}</textarea>
+    <label class="t" for="ed-ap-lina">Quem foi Lina Bo Bardi</label><textarea class="in" id="ed-ap-lina" rows="5" data-k="apresentacao.lina">${esc((d.apresentacao||{}).lina||"")}</textarea></div>
+   <div class="eds"><h2>Termo de consentimento</h2>
+    <label class="t">Equipe responsável</label><input class="in" data-k="equipe" value="${esc(d.equipe)}">
+    <label class="t">Contato para dúvidas, correções e envio de arquivos</label><input class="in" data-k="contato" value="${esc(d.contato)}"></div>`;
+  d.steps.forEach((st, si) => {
+    const fields = st.fields.map((f, fi) => ["termo","files","review"].includes(f.type) ? "" : edField(si, fi, f)).join("");
+    const add = ["s1","s2","s3"].includes(st.id) ? `<div class="add"><h3>Adicionar pergunta nesta etapa</h3>
+      <div class="two"><select class="in" id="add-type-${si}"><option value="area">Texto longo</option><option value="text">Texto curto</option><option value="one">Uma opção</option><option value="many">Várias opções</option></select><input class="in" id="add-label-${si}" placeholder="Texto da pergunta"></div>
+      <textarea class="in" id="add-opts-${si}" rows="3" placeholder="Opções, uma por linha (só para perguntas de escolha)" style="margin-top:8px"></textarea>
+      <button type="button" class="btn" data-add="${si}" style="margin-top:8px">Adicionar pergunta</button></div>` : "";
+    h += `<details class="eds" ${si===1?"open":""}><summary><h2>Etapa ${si+1}: ${esc(st.title)}</h2></summary>
+      <div class="two"><div><label class="t">Título</label><input class="in" data-k="steps.${si}.title" value="${esc(st.title)}"></div><div><label class="t">Nome curto na barra de etapas</label><input class="in" data-k="steps.${si}.short" value="${esc(st.short)}"></div></div>
+      <label class="t">Introdução</label><textarea class="in" rows="2" data-k="steps.${si}.intro">${esc(st.intro)}</textarea>
+      <label class="t">Por que perguntamos isso, um item por linha</label><textarea class="in" rows="3" data-k="steps.${si}.why" data-lines>${esc((st.why||[]).join("\n"))}</textarea>
+      ${fields}${add}</details>`;
+  });
+  ebox.innerHTML = h; edStatus();
+}
+function edStatus(msg){
+  const s = $("#ed-status"); if(!s) return;
+  s.textContent = msg || (dirty ? "Alterações não salvas." : draftSavedAt ? `Rascunho salvo em ${new Date(draftSavedAt).toLocaleString("pt-BR")}.` : "Sem rascunho salvo. O formulário publicado é o ponto de partida.");
+}
+function parsePrefill(u){
+  try{
+    const url = new URL(u.trim()), m = /\/forms\/d\/e\/([\w-]+)\/viewform/.exec(url.pathname);
+    if(!m || url.hostname !== "docs.google.com") return null;
+    const entries = {};
+    for(const [k, v] of url.searchParams){ const mm = /^entry\.(\d+)$/.exec(k); if(mm){ const key = v.trim().toLowerCase(); if(["protocolo","obra","registro"].includes(key)) entries[key] = mm[1]; } }
+    return entries.protocolo && entries.obra && entries.registro ? { formId: m[1], entries } : null;
+  } catch(_){ return null; }
+}
+const ebox = $("#ed-box");
+ebox.addEventListener("input", e => {
+  const t = e.target;
+  if(t.id === "ed-prefill"){
+    const r = parsePrefill(t.value), m = $("#ed-prefill-msg");
+    if(!t.value.trim()){ m.hidden = true; return; }
+    if(r){ DRAFT.google = {...(DRAFT.google||{}), formId: r.formId, entries: r.entries}; dirty = true; m.hidden = false; m.style.color = "var(--ink)"; m.textContent = "Formulário reconhecido. Salve o rascunho e peça a publicação."; edStatus(); }
+    else { m.hidden = false; m.style.color = ""; m.textContent = "Não reconheci o link. Confira se é o link pré-preenchido e se os três campos têm as palavras protocolo, obra e registro."; }
+    return;
+  }
+  const k = t.dataset.k; if(!k) return;
+  let v = t.type === "checkbox" ? t.checked : t.value;
+  if(t.hasAttribute("data-lines")) v = t.value.split("\n").map(x => x.trim()).filter(Boolean);
+  if(t.type === "checkbox" && !v) v = undefined;
+  setPath(DRAFT, k, v); dirty = true; edStatus();
+  if(k.endsWith(".hide")) t.closest(".edf")?.classList.toggle("off", !!v);
+});
+ebox.addEventListener("click", e => {
+  const add = e.target.closest("[data-add]");
+  if(add){
+    const si = +add.dataset.add, type = $(`#add-type-${si}`).value, label = $(`#add-label-${si}`).value.trim();
+    const opts = $(`#add-opts-${si}`).value.split("\n").map(x=>x.trim()).filter(Boolean);
+    if(!label){ $(`#add-label-${si}`).focus(); return; }
+    if((type==="one"||type==="many") && opts.length < 2){ $(`#add-opts-${si}`).focus(); edStatus("Escreva pelo menos duas opções, uma por linha."); return; }
+    const f = { id: "x_" + Math.random().toString(36).slice(2,8), type, label };
+    if(type==="one"||type==="many") f.opts = opts;
+    if(type==="area") f.small = true;
+    DRAFT.steps[si].fields.push(f); dirty = true; renderEditor(); return;
+  }
+  const del = e.target.closest("[data-del]");
+  if(del){ const [si, fi] = del.dataset.del.split(".").map(Number); DRAFT.steps[si].fields.splice(fi, 1); dirty = true; renderEditor(); }
+});
+$("#ed-save").addEventListener("click", async () => {
+  const body = { form: DRAFT, salvo: new Date().toISOString() };
+  if(CAP.db && CAP.admin){
+    try{ await CAP.db.doc("config/rascunho").set(body); draftSavedAt = body.salvo; dirty = false; edStatus(); }
+    catch(_){ edStatus("Não foi possível salvar na base da equipe. Tente de novo."); }
+  } else { LSset("lbb-formdraft", JSON.stringify(body)); draftSavedAt = body.salvo; dirty = false; edStatus("Rascunho salvo só neste navegador (sem base da equipe nesta visualização)."); }
+});
+$("#ed-prev").addEventListener("click", () => { applyForm(clone(DRAFT)); PREVIEW = true; S.sent = null; S.step = Math.min(S.step, STEPS.length-1); location.hash = "registrar"; route(); renderStep(true); });
+function exitPreview(){ applyForm(clone(PUBLISHED)); PREVIEW = false; S.step = Math.min(S.step, STEPS.length-1); renderStep(true); }
+$("#ed-reset").addEventListener("click", async () => { DRAFT = null; dirty = false; await loadDraft(); renderEditor(); edStatus("Alterações descartadas."); });
+let defArm = 0;
+$("#ed-default").addEventListener("click", e => {
+  const b = e.currentTarget;
+  if(Date.now() - defArm > 4000){ defArm = Date.now(); b.textContent = "Toque de novo para confirmar"; setTimeout(() => { b.textContent = "Restaurar padrão"; }, 4000); return; }
+  DRAFT = clone(DEFAULT_FORM); DRAFT.google = clone(PUBLISHED.google || {}); dirty = true; defArm = 0; b.textContent = "Restaurar padrão"; renderEditor();
+});
+$("#ed-copy").addEventListener("click", async () => {
+  const txt = "Claude, publique o rascunho do formulário Obras de Lina Bo Bardi para todos os visitantes.";
+  try{ await navigator.clipboard.writeText(txt); edStatus("Pedido copiado. Cole na conversa com o Claude."); } catch(_){ edStatus("Peça ao Claude: " + txt); }
+});
+let PUB_READY = Promise.resolve();
+async function loadDraft(){
+  await PUB_READY;
+  if(CAP.db && CAP.admin){ try{ const s = await CAP.db.doc("config/rascunho").get(); if(s.exists && s.data().form){ DRAFT = clone(s.data().form); draftSavedAt = s.data().salvo; return; } } catch(_){} }
+  else { try{ const l = JSON.parse(LS("lbb-formdraft")||"null"); if(l && l.form){ DRAFT = l.form; draftSavedAt = l.salvo; return; } } catch(_){} }
+  DRAFT = clone(PUBLISHED); draftSavedAt = null;
+}
+
+/* ---------- rotas ---------- */
+function canSeePainel(){ return MODE === "equipe"; }
+function route(){
+  let v = ["registrar","painel","sobre","editar"].includes(location.hash.slice(1)) ? location.hash.slice(1) : (MODE === "equipe" ? "painel" : "registrar");
+  if(v==="editar") v = MODE === "equipe" ? "painel" : "registrar";
+  if(v==="painel" && !canSeePainel()) v = "registrar";
+  $$(".view").forEach(s => s.hidden = s.id !== "v-"+v);
+  $$(".tabs a").forEach(a => { if(a.dataset.v===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  $("#hdreg").hidden = v !== "registrar";
+  if(v==="painel") renderPainel();
+  if(v==="editar"){ if(DRAFT) renderEditor(); else loadDraft().then(renderEditor); }
+  if(v==="registrar") paintProgress();
+}
+addEventListener("hashchange", route);
+function showTeamTabs(){ $("#tab-painel").hidden = !canSeePainel(); $("#tab-editar").hidden = true; }
+function setMode(){
+  const m = $("#mode"), s = m.querySelector("span");
+  if(MODE === "publico"){ m.hidden = true; return; }
+  if(sendReady()){ m.classList.add("on"); s.textContent = "As respostas vão direto para a planilha da equipe"; }
+  else { m.classList.remove("on"); s.textContent = "Modo demonstração: as respostas ficam salvas só neste navegador"; }
+}
+
+/* ---------- abas da equipe e painel ---------- */
+function caps(){ showTeamTabs(); painelEscuta(); }
+async function loadPublished(){
+  try{
+    const r = await fetch("form.json", {cache:"no-store"}); if(!r.ok) return;
+    const cfg = await r.json(); if(!cfg || !Array.isArray(cfg.steps)) return;
+    PUBLISHED = cfg;
+    if(!PREVIEW){ applyForm(clone(PUBLISHED)); S.step = Math.min(S.step, STEPS.length-1); setMode(); if(!S.sent) renderStep(false); }
+  } catch(_){}
+}
+
+/* ---------- início ---------- */
+function start(data){
+  let d = data && data.a ? data : null;
+  if(!d){ try{ d = JSON.parse(LS("lbb-draft")||"null"); } catch(_){ d = null; } }
+  if(d && d.a){ S.a = d.a; S.step = Math.min(d.step||0, STEPS.length-1); S.maxStep = d.maxStep||S.step; S.files = d.files||[]; }
+  $("#p-ex").checked = !LOCAL.length;
+  if(MODE === "equipe"){ document.title = "Obras de Lina: equipe"; }
+  showTeamTabs(); setMode();
+  labelTables(); route(); renderStep(false);
+  if(S.step>0 || Object.keys(S.a).length){ const s = $("#saved"); if(s) s.textContent = "Rascunho recuperado"; }
+  PUB_READY = loadPublished(); caps();
+}
+start({});
+}
+</script>
+<script>/* linha:js */
+(function(){
+  const box = document.getElementById("linha"); if(!box) return;
+  const fit = () => {
+    const wide = matchMedia("(min-width:900px)").matches;
+    const k = wide ? Math.min(1, box.clientWidth / 1120) : 1;
+    box.querySelectorAll(".tlx-s").forEach(s => { s.style.zoom = k < 1 ? k.toFixed(4) : ""; });
+  };
+  fit(); addEventListener("resize", fit);
+})();
+/* linha:js-fim */</script>
+</body>
+</html>

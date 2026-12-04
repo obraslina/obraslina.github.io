@@ -1,0 +1,638 @@
+{
+ "versao": 1,
+ "publicado": "2026-12-02T16:31:52Z",
+ "equipe": "Equipe técnica do levantamento Obras de Lina Bo Bardi, pós-graduação em Conservação e Gestão do Patrimônio Cultural",
+ "contato": "obrasdelina@gmail.com",
+ "apresentacao": {
+  "aviso": "Esta é uma versão de teste e ainda não está finalizada: perguntas, textos e visual podem mudar.",
+  "texto": "Este formulário faz parte de um trabalho da pós-graduação em Conservação e Gestão do Patrimônio Cultural. O objetivo é reunir informações sobre o estado de conservação das obras de Lina Bo Bardi no Brasil, junto com os usos e as memórias de quem conhece esses lugares.\n\nQualquer pessoa pode responder: quem visita, mora perto, trabalha ou estuda uma das obras.",
+  "lina": "Lina Bo Bardi (1914–1992) nasceu em Roma e veio para o Brasil em 1946, onde se naturalizou e viveu até o fim da vida. Arquiteta, designer, editora e curadora, projetou o MASP, a Casa de Vidro e o Sesc Pompeia, em São Paulo, e trabalhou na Bahia, no Solar do Unhão e em casarões do Centro Histórico de Salvador. A arquitetura dela abre espaço para a vida coletiva e valoriza a cultura popular brasileira."
+ },
+ "google": {
+  "uploadUrl": "https://script.google.com/macros/s/AKfycbyFxBcRbcKFVoXbSqw9_Ym8WwctlPpXD7j_gdDrMvS8_gPZH8wse8wqtKyDtUkvmxnVYg/exec"
+ },
+ "steps": [
+  {
+   "id": "termo",
+   "short": "Seus dados",
+   "k": "Antes de começar",
+   "title": "",
+   "intro": "O formulário leva uns 15 minutos, você pode parar e voltar depois, o rascunho fica salvo no aparelho. Seus dados pessoais servem para entrarmos em contato e para dar o crédito às imagens, ambos só são enviados na última etapa.",
+   "why": [],
+   "fields": [
+    {
+     "id": "_termo",
+     "type": "termo"
+    },
+    {
+     "id": "consent_dados",
+     "type": "check",
+     "req": true,
+     "lock": true,
+     "rl": "Aceite do uso dos dados",
+     "label": "Li e concordo que minhas respostas sejam usadas no levantamento das obras de Lina Bo Bardi."
+    },
+    {
+     "id": "consent_imagem",
+     "type": "one",
+     "list": true,
+     "req": true,
+     "lock": true,
+     "label": "Sobre fotos, vídeos e áudios que você enviar",
+     "opts": [
+      "Autorizo o uso em inventários oficiais e plataformas públicas de divulgação, com crédito",
+      "Autorizo só para uso interno da equipe, sem divulgação pública",
+      "Não vou enviar arquivos agora"
+     ]
+    },
+    {
+     "id": "credito",
+     "type": "one",
+     "req": true,
+     "lock": true,
+     "label": "Quando o registro for divulgado, como você quer aparecer?",
+     "opts": [
+      "Meu nome",
+      "Nome do grupo ou instituição",
+      "Sem identificação"
+     ]
+    },
+    {
+     "id": "seu_nome",
+     "type": "text",
+     "req": true,
+     "lock": true,
+     "label": "Seu nome ou como prefere ser chamado(a)",
+     "hint": "Pode ser nome social ou apelido"
+    },
+    {
+     "id": "idade",
+     "type": "faixa",
+     "req": true,
+     "lock": true,
+     "label": "Qual é a sua idade?",
+     "opts": [
+      "Menos de 18 anos",
+      "18 a 24 anos",
+      "25 a 34 anos",
+      "35 a 49 anos",
+      "50 a 59 anos",
+      "60 a 79 anos",
+      "80 anos ou mais"
+     ],
+     "ticks": [
+      "até 17",
+      "18–24",
+      "25–34",
+      "35–49",
+      "50–59",
+      "60–79",
+      "80+"
+     ],
+     "fixed": true
+    },
+    {
+     "id": "responsavel_ok",
+     "type": "check",
+     "req": true,
+     "lock": true,
+     "rl": "Concordância do responsável",
+     "show": {
+      "f": "idade",
+      "op": "eq",
+      "v": "Menos de 18 anos"
+     },
+     "label": "Um responsável leu este combinado comigo e concorda com a minha participação."
+    },
+    {
+     "id": "responsavel_nome",
+     "type": "text",
+     "req": true,
+     "lock": true,
+     "show": {
+      "f": "idade",
+      "op": "eq",
+      "v": "Menos de 18 anos"
+     },
+     "label": "Nome do responsável"
+    },
+    {
+     "id": "_contato",
+     "type": "two",
+     "lock": true,
+     "label": "Como podemos falar com você?",
+     "hint": "Preencha pelo menos um",
+     "parts": [
+      {
+       "id": "email",
+       "type": "email",
+       "label": "E-mail",
+       "ph": "exemplo@email.com"
+      },
+      {
+       "id": "whatsapp",
+       "type": "tel",
+       "label": "Telefone",
+       "ph": "(11) 9 0000-0000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "short": "A obra",
+   "k": "",
+   "title": "Qual obra e qual a sua ligação com ela",
+   "intro": "Escolha uma obra por registro. Para falar de outra, faça um novo registro no final.",
+   "why": [
+    "Um registro por obra deixa a ficha de inventário limpa.",
+    "O nome que o bairro usa também é parte da obra.",
+    "A data da sua última visita mostra se a informação sobre conservação é atual."
+   ],
+   "fields": [
+    {
+     "id": "obra",
+     "type": "pick",
+     "req": true,
+     "lock": true,
+     "label": "Sobre qual obra você vai falar?",
+     "groups": [
+      {
+       "g": "São Paulo (SP)",
+       "o": [
+        "Casa de Vidro, Morumbi (1951)",
+        "Casa Valéria Cirell, Morumbi (1958)",
+        "MASP, Avenida Paulista (1957–1968)",
+        "Sesc Pompeia (1977–1986)",
+        "Teatro Oficina, Bixiga (anos 1980)",
+        "Palácio das Indústrias (restauro, 1990–1992)",
+        "Capela Santa Maria dos Anjos, Vargem Grande Paulista (1978)"
+       ]
+      },
+      {
+       "g": "Salvador (BA)",
+       "o": [
+        "Solar do Unhão e MAM-BA (restauro, 1959–1963)",
+        "Teatro Gregório de Mattos, Barroquinha (anos 1980)",
+        "Casa do Benin, Pelourinho (1987)",
+        "Ladeira da Misericórdia e Restaurante Coaty (1987–1989)",
+        "Casa do Olodum, Pelourinho (1988)",
+        "Casa do Chame-Chame"
+       ]
+      },
+      {
+       "g": "Uberlândia (MG)",
+       "o": [
+        "Igreja do Espírito Santo do Cerrado, Jaraguá (1976–1982)"
+       ]
+      },
+      {
+       "g": "Outra",
+       "o": [
+        "Outra obra, inclusive demolida ou muito alterada"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "obra_outra",
+     "type": "text",
+     "req": true,
+     "lock": true,
+     "show": {
+      "f": "obra",
+      "op": "starts",
+      "v": "Outra"
+     },
+     "label": "Qual obra?",
+     "hint": "Nome, endereço ou referência, e se ainda existe"
+    },
+    {
+     "id": "obra_cidade",
+     "type": "text",
+     "req": true,
+     "lock": true,
+     "show": {
+      "f": "obra",
+      "op": "starts",
+      "v": "Outra"
+     },
+     "label": "Cidade e estado"
+    },
+    {
+     "id": "nome_local",
+     "type": "text",
+     "label": "Como as pessoas chamam essa obra no dia a dia?",
+     "hint": "Ex.: o Sesc, o vão do MASP, a igreja do bairro"
+    },
+    {
+     "id": "uso_atual",
+     "type": "many",
+     "req": true,
+     "label": "Qual o uso dessa obra hoje?",
+     "hint": "Marque tudo que você sabe",
+     "opts": [
+      "Museu ou centro cultural",
+      "Teatro ou espetáculos",
+      "Igreja ou espaço religioso",
+      "Moradia",
+      "Esporte e lazer",
+      "Sede de instituição",
+      "Restaurante ou comércio",
+      "Fechada ou sem uso",
+      "Em obras",
+      "Não sei"
+     ]
+    },
+    {
+     "id": "vinculo",
+     "type": "one",
+     "list": true,
+     "req": true,
+     "label": "Qual é a sua ligação com essa obra?",
+     "opts": [
+      "Frequento ou visito",
+      "Moro ou trabalho no entorno",
+      "Trabalho na obra (equipe, educativo, manutenção, gestão)",
+      "Faço parte de grupo que usa o espaço (companhia, fiéis, coletivo)",
+      "Moro na obra ou sou proprietário(a)",
+      "Pesquiso ou estudo a obra",
+      "Sou arquiteto(a) ou técnico(a) de patrimônio"
+     ]
+    },
+    {
+     "id": "indicacao",
+     "type": "text",
+     "show": {
+      "f": "vinculo",
+      "op": "in",
+      "v": [
+       "Pesquiso ou estudo a obra",
+       "Sou arquiteto(a) ou técnico(a) de patrimônio"
+      ]
+     },
+     "label": "Quem do dia a dia da obra poderia responder também?",
+     "hint": "Indique uma pessoa, grupo ou setor, só com autorização"
+    },
+    {
+     "id": "tempo",
+     "type": "one",
+     "req": true,
+     "label": "Há quanto tempo você conhece essa obra de perto?",
+     "opts": [
+      "Primeira vez",
+      "Menos de 1 ano",
+      "1 a 5 anos",
+      "6 a 10 anos",
+      "11 a 20 anos",
+      "Mais de 20 anos"
+     ]
+    },
+    {
+     "id": "ultima_visita",
+     "type": "one",
+     "req": true,
+     "label": "Quando você esteve lá pela última vez?",
+     "opts": [
+      "Neste mês",
+      "Nos últimos 6 meses",
+      "Há mais de 1 ano",
+      "Nunca fui, conheço por estudo"
+     ]
+    },
+    {
+     "id": "ponto",
+     "type": "text",
+     "label": "Quer comentar um ponto específico da obra?",
+     "hint": "Ex.: a rampa, o vão livre, a escada, a torre, o jardim, a fachada da rua"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "short": "Usos e memória",
+   "k": "",
+   "title": "Como a obra é vivida e lembrada",
+   "intro": "Conte do seu jeito. Lembranças e costumes também são parte do patrimônio.",
+   "why": [
+    "Lina projetava para o uso das pessoas: saber como a obra é usada hoje é saber se ela continua viva.",
+    "Perguntar se você sabia da autoria mede quanto a obra é reconhecida.",
+    "Se preferir falar, use o botão de microfone onde ele aparecer."
+   ],
+   "fields": [
+    {
+     "id": "usos",
+     "type": "area",
+     "req": true,
+     "label": "Como as pessoas usam essa obra hoje? O que acontece ali num dia comum?"
+    },
+    {
+     "id": "frequencia_uso",
+     "type": "one",
+     "req": true,
+     "label": "Com que frequência o lugar tem gente?",
+     "opts": [
+      "Todo dia",
+      "Toda semana",
+      "Só em eventos ou datas especiais",
+      "Quase nunca",
+      "Não sei"
+     ]
+    },
+    {
+     "id": "eventos",
+     "type": "area",
+     "small": true,
+     "label": "Tem festas, celebrações, feiras, apresentações ou encontros que se repetem?",
+     "hint": "Conte o que é e quando acontece"
+    },
+    {
+     "id": "elementos",
+     "type": "many",
+     "req": true,
+     "label": "O que mais marca a sua experiência nessa obra?",
+     "opts": [
+      "Vão livre e espaços abertos",
+      "Concreto aparente",
+      "Rampas, passarelas e escadas",
+      "Aberturas irregulares nas paredes",
+      "A cor vermelha",
+      "Mobiliário desenhado por Lina",
+      "Expografia (cavaletes, vitrines)",
+      "Acervo",
+      "Exposições",
+      "Árvores, jardins e água",
+      "Materiais populares e artesanais",
+      "Relação com a rua e o bairro",
+      "Outro"
+     ]
+    },
+    {
+     "id": "diferente",
+     "type": "area",
+     "label": "O que torna esse lugar diferente para você?"
+    },
+    {
+     "id": "memoria",
+     "type": "area",
+     "req": true,
+     "label": "Conte uma lembrança sua ou da sua comunidade ligada a essa obra."
+    },
+    {
+     "id": "mudancas",
+     "type": "area",
+     "label": "Você notou mudanças no prédio ou no uso ao longo do tempo?",
+     "hint": "Ex.: algo retirado, fechado, pintado, trocado ou acrescentado"
+    },
+    {
+     "id": "sabia_lina",
+     "type": "one",
+     "req": true,
+     "label": "Antes de hoje, você sabia que essa obra é de Lina Bo Bardi?",
+     "opts": [
+      "Sim",
+      "Já tinha ouvido falar",
+      "Não"
+     ]
+    },
+    {
+     "id": "transmissao",
+     "type": "many",
+     "req": true,
+     "label": "Como as pessoas ficam sabendo da história do lugar?",
+     "opts": [
+      "Visitas guiadas ou educativo",
+      "Placas e informação no local",
+      "Pelos mais velhos e vizinhos",
+      "Escola ou universidade",
+      "Redes sociais e vídeos",
+      "Livros e exposições",
+      "Ninguém conta, não há informação"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "short": "Conservação",
+   "k": "",
+   "title": "Estado de conservação",
+   "intro": "Responda pelo que você viu. Se não souber, tudo bem marcar Não sei.",
+   "why": [
+    "O estado por elemento ajuda a priorizar vistorias técnicas.",
+    "Perguntar sobre proteção legal mostra se as pessoas conhecem os instrumentos que já existem.",
+    "Escolher só 3 demandas ajuda a priorizar."
+   ],
+   "fields": [
+    {
+     "id": "acesso",
+     "type": "one",
+     "list": true,
+     "req": true,
+     "label": "Hoje dá para entrar na obra?",
+     "opts": [
+      "Aberta ao público",
+      "Aberta com agendamento ou ingresso",
+      "Só para quem usa (moradores, fiéis, equipe)",
+      "Fechada",
+      "Não sei"
+     ]
+    },
+    {
+     "id": "estado_geral",
+     "type": "scale",
+     "req": true,
+     "label": "Como você avalia o estado de conservação geral?",
+     "lo": "Muito ruim",
+     "hi": "Muito bom"
+    },
+    {
+     "id": "estado_partes",
+     "type": "matrix",
+     "label": "E cada parte da obra?",
+     "hint": "Marque só o que você viu",
+     "rows": [
+      "Fachadas",
+      "Estrutura",
+      "Esquadrias (janelas e portas)",
+      "Cobertura e telhado",
+      "Forro",
+      "Paredes internas",
+      "Pisos, rampas e escadas",
+      "Mobiliário",
+      "Objetos originais",
+      "Jardins e entorno",
+      "Luz, água e banheiros"
+     ],
+     "cols": [
+      "Bom",
+      "Regular",
+      "Ruim",
+      "Não sei"
+     ]
+    },
+    {
+     "id": "problemas",
+     "type": "many",
+     "req": true,
+     "excl": "Nenhum que eu tenha visto",
+     "label": "Que problemas você viu?",
+     "opts": [
+      "Infiltração ou goteira",
+      "Rachaduras ou concreto danificado",
+      "Ferrugem ou peças soltas",
+      "Pichação ou vandalismo",
+      "Sujeira ou falta de limpeza",
+      "Mato, lixo ou entulho",
+      "Peças originais retiradas ou trocadas",
+      "Acréscimos que descaracterizam",
+      "Falta de acessibilidade",
+      "Nenhum que eu tenha visto"
+     ]
+    },
+    {
+     "id": "riscos",
+     "type": "many",
+     "req": true,
+     "excl": "Nenhum risco agora",
+     "label": "O que ameaça a obra hoje?",
+     "hint": "Marque tudo que se aplica",
+     "opts": [
+      "Falta de manutenção",
+      "Obras ou reformas sem critério",
+      "Construções e pressão imobiliária no entorno",
+      "Mudança de uso ou de gestor",
+      "Abandono",
+      "Falta de verba",
+      "Conflito de propriedade ou de gestão",
+      "Uso excessivo ou turismo sem controle",
+      "Desconhecimento do valor da obra",
+      "Chuvas fortes, calor e umidade",
+      "Outro",
+      "Nenhum risco agora"
+     ]
+    },
+    {
+     "id": "riscos_outro",
+     "type": "text",
+     "req": true,
+     "show": {
+      "f": "riscos",
+      "op": "has",
+      "v": "Outro"
+     },
+     "label": "Qual outro risco?"
+    },
+    {
+     "id": "risco_principal",
+     "type": "one",
+     "list": true,
+     "req": true,
+     "show": {
+      "f": "riscos",
+      "op": "many",
+      "v": "Nenhum risco agora"
+     },
+     "optsFrom": "riscos",
+     "optsExcl": "Nenhum risco agora",
+     "label": "Desses, qual é o mais grave?"
+    },
+    {
+     "id": "risco_caso",
+     "type": "area",
+     "label": "Quer contar uma situação que mostra esse problema?"
+    },
+    {
+     "id": "protecao",
+     "type": "many",
+     "req": true,
+     "excl": "Não sei",
+     "label": "Você sabe se a obra é tombada?",
+     "opts": [
+      "Sim, pelo IPHAN (federal)",
+      "Sim, pelo órgão estadual",
+      "Sim, pelo órgão municipal",
+      "Acho que não é tombada",
+      "Não sei"
+     ],
+     "gloss": {
+      "t": "tombada",
+      "d": "Uma obra tombada é protegida por lei pelo seu valor histórico, artístico ou cultural. Ela não pode ser demolida e só pode ser reformada com autorização do órgão de patrimônio: o IPHAN (federal), o órgão estadual ou o municipal."
+     }
+    },
+    {
+     "id": "demandas",
+     "type": "many",
+     "req": true,
+     "max": 3,
+     "label": "Do que a obra mais precisa?",
+     "hint": "Escolha até 3",
+     "opts": [
+      "Restauro feito por especialistas",
+      "Manutenção regular",
+      "Reabrir ou ampliar o acesso público",
+      "Acessibilidade",
+      "Educativo e visitas guiadas",
+      "Placas e informação sobre a obra e Lina",
+      "Tombamento ou outra proteção",
+      "Plano de conservação",
+      "Participação da comunidade na gestão",
+      "Recuperar elementos originais",
+      "Documentação e acervo"
+     ]
+    },
+    {
+     "id": "recado",
+     "type": "area",
+     "label": "Se pudesse falar com quem cuida dessa obra, o que diria?"
+    },
+    {
+     "id": "participar",
+     "type": "one",
+     "label": "Topa participar de uma visita técnica ou roda de conversa sobre essa obra?",
+     "opts": [
+      "Sim",
+      "Talvez",
+      "Não"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acervo",
+   "short": "Acervo",
+   "k": "",
+   "title": "Fotos, vídeos, áudios, desenhos e documentos",
+   "intro": "Opcional, mas valioso. Cada arquivo precisa dizer quem fez e em que ano, mesmo que aproximado.",
+   "why": [
+    "Sem autoria e data, uma imagem não entra num inventário oficial.",
+    "Fotos de problemas também ajudam: uma rachadura, uma goteira, um elemento que sumiu.",
+    "Em casas habitadas, não fotografe moradores nem o interior sem autorização."
+   ],
+   "fields": [
+    {
+     "id": "_files",
+     "type": "files"
+    }
+   ]
+  },
+  {
+   "id": "revisao",
+   "short": "Enviar",
+   "k": "",
+   "title": "Confira e envie",
+   "intro": "Tudo certo? Depois do envio você recebe um número de protocolo.",
+   "why": [
+    "Você pode voltar a qualquer etapa pelo botão Editar.",
+    "Guarde o protocolo: com ele a equipe localiza seu registro para corrigir ou excluir."
+   ],
+   "fields": [
+    {
+     "id": "_review",
+     "type": "review"
+    }
+   ]
+  }
+ ]
+}

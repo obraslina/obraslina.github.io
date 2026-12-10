@@ -1,7 +1,7 @@
 # Obras de Lina Bo Bardi
 
 Levantamento colaborativo sobre o estado, os usos e a memória das obras de Lina Bo Bardi no Brasil.
-Atividade da pós-graduação em Conservação e Gestão do Patrimônio Cultural.
+Atividade da pós-graduação em Conservação e Gestão do Patrimônio Cultural da Pontifícia Universidade Católica de Minas Gerais (PUC Minas), turma de 2026.
 
 - `index.html`: o formulário público e a aba Sobre.
 - `painel.html`: o painel da equipe. Sozinho ele não mostra registros: os dados só chegam

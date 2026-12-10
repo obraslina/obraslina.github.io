@@ -1,11 +1,11 @@
 {
  "versao": 1,
  "publicado": "2026-12-02T16:31:52Z",
- "equipe": "Equipe técnica do levantamento Obras de Lina Bo Bardi, pós-graduação em Conservação e Gestão do Patrimônio Cultural",
+ "equipe": "Equipe técnica do levantamento Obras de Lina Bo Bardi, pós-graduação em Conservação e Gestão do Patrimônio Cultural da Pontifícia Universidade Católica de Minas Gerais (PUC Minas), turma de 2026",
  "contato": "obrasdelina@gmail.com",
  "apresentacao": {
   "aviso": "Esta é uma versão de teste e ainda não está finalizada: perguntas, textos e visual podem mudar.",
-  "texto": "Este formulário faz parte de um trabalho da pós-graduação em Conservação e Gestão do Patrimônio Cultural. O objetivo é reunir informações sobre o estado de conservação das obras de Lina Bo Bardi no Brasil, junto com os usos e as memórias de quem conhece esses lugares.\n\nQualquer pessoa pode responder: quem visita, mora perto, trabalha ou estuda uma das obras.",
+  "texto": "Este formulário faz parte de um trabalho da pós-graduação em Conservação e Gestão do Patrimônio Cultural da Pontifícia Universidade Católica de Minas Gerais (PUC Minas), turma de 2026. O objetivo é reunir informações sobre o estado de conservação das obras de Lina Bo Bardi no Brasil, junto com os usos e as memórias de quem conhece esses lugares.\n\nQualquer pessoa pode responder: quem visita, mora perto, trabalha ou estuda uma das obras.",
   "lina": "Lina Bo Bardi (1914–1992) nasceu em Roma e veio para o Brasil em 1946, onde se naturalizou e viveu até o fim da vida. Arquiteta, designer, editora e curadora, projetou o MASP, a Casa de Vidro e o Sesc Pompeia, em São Paulo, e trabalhou na Bahia, no Solar do Unhão e em casarões do Centro Histórico de Salvador. A arquitetura dela abre espaço para a vida coletiva e valoriza a cultura popular brasileira."
  },
  "google": {
@@ -148,7 +148,7 @@
    "why": [
     "Um registro por obra deixa a ficha de inventário limpa.",
     "O nome que o bairro usa também é parte da obra.",
-    "A data da sua última visita mostra se a informação sobre conservação é atual."
+    "A data da sua última visita mostra se a informação sobre o estado de conservação é atual."
    ],
    "fields": [
     {
@@ -317,8 +317,7 @@
    "intro": "Conte do seu jeito. Lembranças e costumes também são parte do patrimônio.",
    "why": [
     "Lina projetava para o uso das pessoas: saber como a obra é usada hoje é saber se ela continua viva.",
-    "Perguntar se você sabia da autoria mede quanto a obra é reconhecida.",
-    "Se preferir falar, use o botão de microfone onde ele aparecer."
+    "Perguntar se você sabia da autoria mede quanto a obra é reconhecida."
    ],
    "fields": [
     {
@@ -418,7 +417,7 @@
    "short": "Conservação",
    "k": "",
    "title": "Estado de conservação",
-   "intro": "Responda pelo que você viu. Se não souber, tudo bem marcar Não sei.",
+   "intro": "Estado de conservação é como a obra está hoje: se a estrutura, as paredes, o telhado, as janelas, os pisos e as outras partes estão inteiros e funcionando, ou se têm problemas como rachaduras, infiltrações, peças soltas ou faltando. Não precisa ser especialista: responda pelo que você viu. Se não souber, tudo bem marcar Não sei.",
    "why": [
     "O estado por elemento ajuda a priorizar vistorias técnicas.",
     "Perguntar sobre proteção legal mostra se as pessoas conhecem os instrumentos que já existem.",
@@ -495,7 +494,10 @@
      "id": "riscos",
      "type": "many",
      "req": true,
-     "excl": "Nenhum risco agora",
+     "excl": [
+      "Nenhum risco agora",
+      "Não sei"
+     ],
      "label": "O que ameaça a obra hoje?",
      "hint": "Marque tudo que se aplica",
      "opts": [
@@ -510,7 +512,8 @@
       "Desconhecimento do valor da obra",
       "Chuvas fortes, calor e umidade",
       "Outro",
-      "Nenhum risco agora"
+      "Nenhum risco agora",
+      "Não sei"
      ]
     },
     {
@@ -579,8 +582,10 @@
       "Plano de conservação",
       "Participação da comunidade na gestão",
       "Recuperar elementos originais",
-      "Documentação e acervo"
-     ]
+      "Documentação e acervo",
+      "Não sei"
+     ],
+     "excl": "Não sei"
     },
     {
      "id": "recado",

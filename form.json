@@ -368,6 +368,18 @@
      ]
     },
     {
+     "id": "elementos_outro",
+     "type": "text",
+     "req": true,
+     "show": {
+      "f": "elementos",
+      "op": "has",
+      "v": "Outro"
+     },
+     "label": "Qual outro?",
+     "hint": "Escreva com as suas palavras"
+    },
+    {
      "id": "diferente",
      "type": "area",
      "label": "O que torna esse lugar diferente para você?"
